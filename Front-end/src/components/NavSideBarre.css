@@ -90,3 +90,20 @@ aside + header button {
 aside + header button:hover {
     background-color: #5e408b;
 }
+.app-layout {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.app-contenu {
+  margin-left: 240px;
+  padding-top: 70px;
+  min-height: calc(100vh - 70px);
+  box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+  .app-contenu {
+    margin-left: 0;
+  }
+}
