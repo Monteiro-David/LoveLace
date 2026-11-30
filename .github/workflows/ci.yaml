@@ -27,4 +27,5 @@ jobs:
         working-directory: Front-end
         run: |
           npm ci
+          npm run lint
           npm run build
