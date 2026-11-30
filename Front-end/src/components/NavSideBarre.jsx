@@ -14,7 +14,7 @@ export function NavigationEtPanneauLateral() {
   return (
     <>
       <aside>
-        <h1>LoveLace</h1>
+        <h1>Joya</h1>
         <nav>
           <ul>
             <li><Link to="/">Accueil</Link></li>
