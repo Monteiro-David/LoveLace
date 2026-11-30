@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { useAuth } from "../../context/AuthContext.jsx";
+import { useAuth } from "../../context/useAuth.js";
 import "./TableauDeBord.css";
 
 async function appelerApi(url, options = {}) {
@@ -15,6 +15,20 @@ async function appelerApi(url, options = {}) {
   return donnees;
 }
 
+function trierProchainsEvenements(listeEvenements) {
+  const maintenant = new Date();
+  return [...listeEvenements]
+    .filter((ev) => {
+      const dateVal = ev.date || ev.date_evenement;
+      return !dateVal || new Date(dateVal) >= maintenant;
+    })
+    .sort(
+      (a, b) =>
+        new Date(a.date || a.date_evenement) -
+        new Date(b.date || b.date_evenement)
+    );
+}
+
 export function TableauDeBord({ onOuvrirCreationGroupe }) {
   const { utilisateur } = useAuth();
 
@@ -25,8 +39,7 @@ export function TableauDeBord({ onOuvrirCreationGroupe }) {
   const [erreur, setErreur] = useState("");
   const [reponseEnCoursId, setReponseEnCoursId] = useState(null);
 
-  const chargerDonnees = useCallback(async () => {
-    setChargement(true);
+  const rafraichirDonnees = useCallback(async () => {
     setErreur("");
     try {
       const [repGroupes, repEvenements] = await Promise.all([
@@ -37,35 +50,46 @@ export function TableauDeBord({ onOuvrirCreationGroupe }) {
       const listeGroupes = repGroupes.data ?? repGroupes ?? [];
       const listeEvenements = repEvenements.data ?? repEvenements ?? [];
 
-      const maintenant = new Date();
-      const prochainsEvenements = [...listeEvenements]
-        .filter((ev) => {
-          const dateVal = ev.date || ev.date_evenement;
-          return !dateVal || new Date(dateVal) >= maintenant;
-        })
-        .sort(
-          (a, b) =>
-            new Date(a.date || a.date_evenement) -
-            new Date(b.date || b.date_evenement)
-        );
-
       setGroupes(listeGroupes);
-      setEvenements(prochainsEvenements);
+      setEvenements(trierProchainsEvenements(listeEvenements));
       setInvitations([]);
     } catch (err) {
       setErreur(err.message || "Impossible de charger le tableau de bord.");
-    } finally {
-      setChargement(false);
     }
   }, []);
 
   useEffect(() => {
-    chargerDonnees();
-  }, [chargerDonnees]);
+    let actif = true;
+
+    Promise.all([appelerApi("/api/groupe"), appelerApi("/api/evenements")])
+      .then(([repGroupes, repEvenements]) => {
+        if (!actif) return;
+        const listeGroupes = repGroupes.data ?? repGroupes ?? [];
+        const listeEvenements = repEvenements.data ?? repEvenements ?? [];
+
+        setGroupes(listeGroupes);
+        setEvenements(trierProchainsEvenements(listeEvenements));
+        setInvitations([]);
+        setErreur("");
+      })
+      .catch((err) => {
+        if (!actif) return;
+        setErreur(err.message || "Impossible de charger le tableau de bord.");
+      })
+      .finally(() => {
+        if (actif) {
+          setChargement(false);
+        }
+      });
+
+    return () => {
+      actif = false;
+    };
+  }, []);
 
   const gererClicCreationGroupe = () => {
     if (typeof onOuvrirCreationGroupe === "function") {
-      onOuvrirCreationGroupe(chargerDonnees);
+      onOuvrirCreationGroupe(rafraichirDonnees);
     }
   };
 
@@ -78,7 +102,7 @@ export function TableauDeBord({ onOuvrirCreationGroupe }) {
         prev.filter((inv) => (inv.id ?? inv.invitation_id) !== invitationId)
       );
       if (acceptee) {
-        await chargerDonnees();
+        await rafraichirDonnees();
       }
     } catch (err) {
       setErreur(

@@ -38,6 +38,6 @@ export const moi = async (id) => {
     return result.rows[0] ?? null;
 }
 
-export const deconnexion = async (id) => {
+export const deconnexion = async () => {
     return { message: "Utilisateur déconnecté avec succès" };
 }

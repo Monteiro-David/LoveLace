@@ -10,7 +10,7 @@ export function auth(req, res, next){
         const contenu = jwt.verify(token, process.env.JWT_SECRET);
         req.utilisateur = {id: contenu.id, pseudo: contenu.pseudo, email: contenu.email};
         next();
-    } catch (err) {
+    } catch {
         throw new ErreurHttp(401, 'Session expirée ou invalide');
     }
 }

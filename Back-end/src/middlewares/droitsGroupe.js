@@ -10,7 +10,7 @@ export const estMembre = async (req, res, next) => {
 
 export const estAdmin = async (req, res, next) => {
     const role = await groupeModel.RoleMembreParId(req.params.groupe_id, req.utilisateur.id);
-    if (role != "admin") throw new ErreurHttp(403, "Action réservée aux administrateurs du groupe");
+    if (role !== "admin") throw new ErreurHttp(403, "Action réservée aux administrateurs du groupe");
     next();
 }
 

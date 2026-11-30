@@ -19,8 +19,6 @@ const Connexion = () => {
 
         try {
             await seConnecter({email, mot_de_passe: password});
-
-            console.log("Connexion réussie");
             navigate("/tableau-de-bord"); 
         } catch (err) {
             setErreur(err.message || "Erreur lors de la connexion")
