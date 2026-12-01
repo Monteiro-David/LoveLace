@@ -1,9 +1,10 @@
-import {createContext, useContext, useState, useEffect} from 'react';
+import {useState, useEffect} from 'react';
 import * as api from '../api/auth.js';
+import { AuthContext } from './authContextInstance.js';
 
-const AuthContext = createContext(null);
 
-export const AuthProvider = ({children}) => {
+
+export const AuthProvider = ({children: enfants}) => {
     const [utilisateur, setUtilisateur] = useState(null);
     const [chargement, setChargement] = useState(true);
 
@@ -29,11 +30,8 @@ export const AuthProvider = ({children}) => {
 
     return (
         <AuthContext.Provider value={{ utilisateur, chargement, seConnecter, seDeconnecter }}>
-            {children}
+            {enfants}
         </AuthContext.Provider>
     );
 };
 
-export const useAuth = () => {
-    return useContext(AuthContext);
-};

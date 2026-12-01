@@ -1,6 +1,6 @@
 import { ErreurHttp } from "../erreurs.js";
 
-export function gestionErreurs(err, req, res, next){
+export function gestionErreurs(err, req, res, _next){
     if (err instanceof ErreurHttp){
         return res.status(err.status).json({ message: err.message, erreur: err.details });
     }

@@ -1,7 +1,7 @@
 import "./connexion.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext.jsx"
+import { useAuth } from "../../context/useAuth.js"
 
 const Connexion = () => {
 
@@ -19,8 +19,6 @@ const Connexion = () => {
 
         try {
             await seConnecter({email, mot_de_passe: password});
-
-            console.log("Connexion réussie");
             navigate("/tableau-de-bord"); 
         } catch (err) {
             setErreur(err.message || "Erreur lors de la connexion")
