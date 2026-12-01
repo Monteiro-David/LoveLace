@@ -31,8 +31,9 @@ export const connexionService = async (données) => {
     if (!motDEpasseValide) {
         throw new ErreurHttp(401, "Email ou mot de passe incorrect")
     };
-    const {mot_de_passe: _, ...utilisateurSecurise} = utilisateur;
-    return utilisateurSecurise
+    const utilisateurSecurise = { ...utilisateur};
+    delete utilisateurSecurise.mot_de_passe;
+    return utilisateurSecurise;
 }
 
 export const moiService = async (id) => {

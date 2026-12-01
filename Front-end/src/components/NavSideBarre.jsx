@@ -1,5 +1,5 @@
 import { useNavigate, Link } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth.js";
 import "./NavSideBarre.css"; 
 
 export function NavigationEtPanneauLateral() {
@@ -14,7 +14,7 @@ export function NavigationEtPanneauLateral() {
   return (
     <>
       <aside>
-        <h1>LoveLace</h1>
+        <h1>Joya</h1>
         <nav>
           <ul>
             <li><Link to="/">Accueil</Link></li>

@@ -1,6 +1,7 @@
 name: CI
 on:
   pull_request:
+    branches: ["**"]
 jobs:
   test:
     runs-on: ubuntu-26.04
@@ -21,10 +22,12 @@ jobs:
         working-directory: Back-end
         run: |
           npm ci
+          npm run lint
           npm test --if-present
 
       - name: Installer, linter et builder le Front-end
         working-directory: Front-end
         run: |
           npm ci
+          npm run lint
           npm run build

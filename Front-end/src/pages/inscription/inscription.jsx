@@ -33,7 +33,6 @@ const Inscription = () => {
 
     try {
       await inscrire(utilisateur)
-      console.log("Formulaire d'inscription valide");
       navigate("/", {state: {inscription_reussie: true}});
     } catch (err) {
       setErreur(err.message || "Erreur lors de l'inscription");
