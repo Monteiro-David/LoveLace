@@ -34,7 +34,7 @@ jobs:
           npm audit fix --audit-level=moderate || true
 
       - name: Créer une Pull Request si des fichiers ont été mis à jour
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           commit-message: "fix: met a jour les dependances vulnerables"
