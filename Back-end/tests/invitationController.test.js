@@ -119,7 +119,7 @@ describe("invitationController", () => {
       expect(mockRepondreInvitationService).toHaveBeenCalledWith(
         12,
         "acceptee",
-        5,
+        5
       );
       expect(res.status).toHaveBeenCalledWith(200);
       expect(res.json).toHaveBeenCalledWith(invitation);

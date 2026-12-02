@@ -38,7 +38,7 @@ export const creerEvenement = async (
   description,
   categorie,
   utilisateur_id,
-  groupe_id,
+  groupe_id
 ) => {
   const query = `
         INSERT INTO evenement
@@ -88,7 +88,7 @@ export const modifierEvenement = async (
   idEvenement,
   date,
   lieu,
-  status_final,
+  status_final
 ) => {
   const query = `
         UPDATE evenement

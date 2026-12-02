@@ -1,4 +1,3 @@
-
 import { jest, describe, test, expect, beforeEach } from "@jest/globals";
 
 // On crée les fonctions simulées des services
@@ -19,14 +18,16 @@ jest.unstable_mockModule("../src/services/evenementService.js", () => ({
   recupererEvenementParId: mockRecupererEvenementParId,
   modifierEvenementService: mockModifierEvenementService,
   supprimerEvenementService: mockSupprimerEvenementService,
-  listerPropositionsParEvenementService: mockListerPropositionsParEvenementService,
+  listerPropositionsParEvenementService:
+    mockListerPropositionsParEvenementService,
   creerPropositionService: mockCreerPropositionService,
   voterPourPropositionService: mockVoterPourPropositionService,
   definirChoixFinalService: mockDefinirChoixFinalService,
 }));
 
 // On importe le contrôleur après avoir déclaré les fonctions simulées
-const evenementController = await import("../src/controllers/evenementController.js");
+const evenementController =
+  await import("../src/controllers/evenementController.js");
 
 // On crée une fausse réponse du serveur pour éviter de répéter le code
 const creerRes = () => {
@@ -38,7 +39,6 @@ const creerRes = () => {
 
 // On regroupe les tests du contrôleur des événements
 describe("Contrôleurs des événements (100% Jest)", () => {
-
   // On réinitialise les fonctions simulées avant chaque test
   beforeEach(() => {
     jest.clearAllMocks();
@@ -95,13 +95,13 @@ describe("Contrôleurs des événements (100% Jest)", () => {
     await evenementController.postEvenement(req, res);
 
     expect(mockCreerEvenementService).toHaveBeenCalledWith(
-      "Soirée cinéma",          // titre
-      "2026-12-15",             // date
-      "Paris",                  // lieu
-      "Une soirée entre amis",  // description
-      "Loisirs",                // categorie
-      1,                        // utilisateur_id
-      1,                        // groupe_id
+      "Soirée cinéma", // titre
+      "2026-12-15", // date
+      "Paris", // lieu
+      "Une soirée entre amis", // description
+      "Loisirs", // categorie
+      1, // utilisateur_id
+      1 // groupe_id
     );
 
     expect(res.status).toHaveBeenCalledWith(201);
@@ -158,7 +158,7 @@ describe("Contrôleurs des événements (100% Jest)", () => {
       "1",
       "2026-12-20",
       "Lyon",
-      "validé",
+      "validé"
     );
 
     expect(res.status).toHaveBeenCalledWith(200);
@@ -185,4 +185,3 @@ describe("Contrôleurs des événements (100% Jest)", () => {
     });
   });
 });
-

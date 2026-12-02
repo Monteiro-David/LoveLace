@@ -26,11 +26,11 @@ export const getInvitationsParUtilisateurService = async (idUtilisateur) => {
 export const repondreInvitationService = async (
   idInvitation,
   statut,
-  idUtilisateur,
+  idUtilisateur
 ) => {
   if (!idInvitation || !["accepté", "refusé"].includes(statut)) {
     const error = new Error(
-      "Un identifiant valide et un statut accepté ou refusé sont requis",
+      "Un identifiant valide et un statut accepté ou refusé sont requis"
     );
     error.status = 400;
     throw error;
@@ -39,7 +39,7 @@ export const repondreInvitationService = async (
   const invitation = await repondreInvitation(
     idInvitation,
     statut,
-    idUtilisateur,
+    idUtilisateur
   );
 
   if (!invitation) {
