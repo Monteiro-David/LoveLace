@@ -49,6 +49,20 @@ describe("Contrôleurs des routes groupes (100% Jest)", () => {
     expect(res.json).toHaveBeenCalledWith({ success: true, data: groupes });
   });
 
+  it("ListeGroupeController retourne 500 en cas d'erreur inattendue", async () => {
+    const req = { utilisateur: { id: 1 } };
+    const res = creerRes();
+    mockListeGroupeService.mockRejectedValue(new Error("Connexion perdue"));
+
+    await groupeController.ListeGroupeController(req, res);
+
+    expect(res.status).toHaveBeenCalledWith(500);
+    expect(res.json).toHaveBeenCalledWith({
+        success: false,
+        message: "Connexion perdue",
+    });
+  });
+
   it("CreerGroupeController retourne 201 quand le groupe est créé", async () => {
     const req = {
       utilisateur: { id: 1 },
@@ -96,6 +110,22 @@ describe("Contrôleurs des routes groupes (100% Jest)", () => {
     expect(mockDetailGroupeService).toHaveBeenCalledWith("3");
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.json).toHaveBeenCalledWith({ success: true, data: detail });
+  });
+
+  it("DetailGroupeController retourne 404 si le groupe n'existe pas", async () => {
+    const req = { params: { groupe_id: "999" } };
+    const res = creerRes();
+    const erreur = new Error("Groupe non trouvé");
+    erreur.status = 404;
+    mockDetailGroupeService.mockRejectedValue(erreur);
+
+    await groupeController.DetailGroupeController(req, res);
+
+    expect(res.status).toHaveBeenCalledWith(404);
+    expect(res.json).toHaveBeenCalledWith({
+        success: false,
+        message: "Groupe non trouvé",
+    });
   });
 
   it("ModifierGroupeController retourne 200 après modification", async () => {
@@ -162,6 +192,22 @@ describe("Contrôleurs des routes groupes (100% Jest)", () => {
       success: true,
       message: "Invitation envoyée avec succès",
       data: invitation,
+    });
+  });
+
+  it("InviteMembreController retourne 409 si l'utilisateur est déjà membre", async () => {
+    const req = { params: { groupe_id: "2" }, body: { utilisateur_id: 8 } };
+    const res = creerRes();
+    const erreur = new Error("Cet utilisateur est déjà membre de ce groupe");
+    erreur.status = 409;
+    mockInviteMembreService.mockRejectedValue(erreur);
+
+    await groupeController.InviteMembreController(req, res);
+
+    expect(res.status).toHaveBeenCalledWith(409);
+    expect(res.json).toHaveBeenCalledWith({
+        success: false,
+        message: "Cet utilisateur est déjà membre de ce groupe",
     });
   });
 
