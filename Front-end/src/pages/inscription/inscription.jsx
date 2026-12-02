@@ -1,28 +1,28 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { inscrire } from "../../api/auth";
-import "./inscription.css";
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { inscrire } from '../../api/auth';
+import './inscription.css';
 
 const Inscription = () => {
   const navigate = useNavigate();
 
-  const [prenom, setPrenom] = useState("");
-  const [nom, setNom] = useState("");
-  const [pseudo, setPseudo] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPasseword] = useState("");
-  const [confirmation, setConfirmation] = useState("");
-  const [erreur, setErreur] = useState("");
+  const [prenom, setPrenom] = useState('');
+  const [nom, setNom] = useState('');
+  const [pseudo, setPseudo] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPasseword] = useState('');
+  const [confirmation, setConfirmation] = useState('');
+  const [erreur, setErreur] = useState('');
 
   const gererInscription = async (event) => {
     event.preventDefault();
-    setErreur("");
+    setErreur('');
 
     if (password !== confirmation) {
-      setErreur({confirmation: "Le mot de passe ne correspond pas"});
+      setErreur({ confirmation: 'Le mot de passe ne correspond pas' });
       return;
     }
-    
+
     const utilisateur = {
       nom,
       prenom,
@@ -32,15 +32,15 @@ const Inscription = () => {
     };
 
     try {
-      await inscrire(utilisateur)
-      navigate("/", {state: {inscription_reussie: true}});
+      await inscrire(utilisateur);
+      navigate('/', { state: { inscription_reussie: true } });
     } catch (err) {
       setErreur(err.message || "Erreur lors de l'inscription");
     }
   };
 
   const gererConnexion = () => {
-    navigate("/");
+    navigate('/');
   };
 
   return (
@@ -70,13 +70,13 @@ const Inscription = () => {
         />
 
         <label htmlFor="pseudo">Pseudo</label>
-        <input 
-        type="texte"
-        id="pseudo"
-        placeholder="Entrez votre pseudo"
-        value={pseudo}
-        onChange={(event) => setPseudo(event.target.value)}
-        required
+        <input
+          type="texte"
+          id="pseudo"
+          placeholder="Entrez votre pseudo"
+          value={pseudo}
+          onChange={(event) => setPseudo(event.target.value)}
+          required
         />
 
         <label htmlFor="email">Adresse e-mail</label>
@@ -109,7 +109,12 @@ const Inscription = () => {
           required
         />
 
-        {erreur && <p style={{color: "red"}} role="alerte"> {erreur}</p>}
+        {erreur && (
+          <p style={{ color: 'red' }} role="alerte">
+            {' '}
+            {erreur}
+          </p>
+        )}
 
         <button type="submit">S'inscrire</button>
       </form>

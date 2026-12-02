@@ -1,6 +1,6 @@
-import { useContext } from "react";
-import { AuthContext } from "./authContextInstance.js"
+import { useContext } from 'react';
+import { AuthContext } from './authContextInstance.js';
 
 export const useAuth = () => {
-    return useContext(AuthContext);
+  return useContext(AuthContext);
 };

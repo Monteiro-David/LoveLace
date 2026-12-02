@@ -2,28 +2,30 @@
    VARIABLES DE DESIGN - STYLE JOYA
    ================================---------- */
 :root {
-  --bg-main: #fcf9f5;         /* Fond général crème très doux */
-  --bg-card: #ffffff;         /* Fond des cartes et conteneurs */
-  --sidebar-bg: #161b28;      /* Bleu nuit profond pour les barres latérales */
+  --bg-main: #fcf9f5; /* Fond général crème très doux */
+  --bg-card: #ffffff; /* Fond des cartes et conteneurs */
+  --sidebar-bg: #161b28; /* Bleu nuit profond pour les barres latérales */
   --sidebar-text: #94a3b8;
   --sidebar-text-hover: #ffffff;
-  
-  --primary: #1e2330;         /* Couleur principale du texte / titres */
-  --primary-accent: #f59e0b;  /* Jaune ambré chaleureux (boutons / accents) */
+
+  --primary: #1e2330; /* Couleur principale du texte / titres */
+  --primary-accent: #f59e0b; /* Jaune ambré chaleureux (boutons / accents) */
   --primary-accent-hover: #d97706;
-  
-  --text-main: #334155;       /* Texte principal gris foncé */
-  --text-muted: #64748b;      /* Texte secondaire */
-  
-  --border-color: #e2e8f0;    /* Bordures subtiles */
-  --input-bg: #f8fafc;        /* Fond des inputs */
-  
+
+  --text-main: #334155; /* Texte principal gris foncé */
+  --text-muted: #64748b; /* Texte secondaire */
+
+  --border-color: #e2e8f0; /* Bordures subtiles */
+  --input-bg: #f8fafc; /* Fond des inputs */
+
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
-  
-  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+
+  --shadow-sm:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-md:
+    0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
 }
 
 /* ==========================================
@@ -33,7 +35,11 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
 }
 
 body {
@@ -121,7 +127,7 @@ input:focus {
 /* ==========================================
    BOUTONS
    ================================---------- */
-button[type="submit"] {
+button[type='submit'] {
   background-color: var(--primary);
   color: white;
   border: none;
@@ -130,20 +136,22 @@ button[type="submit"] {
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s, transform 0.1s;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
   margin-top: 8px;
 }
 
-button[type="submit"]:hover {
+button[type='submit']:hover {
   background-color: #2d3748;
 }
 
-button[type="submit"]:active {
+button[type='submit']:active {
   transform: scale(0.98);
 }
 
 /* Bouton secondaire (ex: "Se connecter" / "S'inscrire" inversé) */
-button[type="button"] {
+button[type='button'] {
   background-color: transparent;
   color: var(--primary);
   border: 1px solid var(--border-color);
@@ -157,7 +165,7 @@ button[type="button"] {
   margin-top: 12px;
 }
 
-button[type="button"]:hover {
+button[type='button']:hover {
   background-color: var(--input-bg);
   border-color: var(--text-muted);
 }
@@ -172,7 +180,8 @@ main p + p {
 }
 
 /* Messages d'erreur */
-[role="alert"], [role="alerte"] {
+[role='alert'],
+[role='alerte'] {
   background-color: #fef2f2;
   border: 1px solid #fecaca;
   color: #dc2626;

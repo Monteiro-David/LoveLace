@@ -1,4 +1,4 @@
-import { NavigationEtPanneauLateral } from "./NavSideBarre.jsx";
+import { NavigationEtPanneauLateral } from './NavSideBarre.jsx';
 
 export function LayoutPrincipal({ children }) {
   return (
