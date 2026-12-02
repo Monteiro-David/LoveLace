@@ -1,4 +1,5 @@
-# Joya 💎
+# Joya 
+[![CI](https://github.com/Monteiro-David/LoveLace/actions/workflows/ci.yaml/badge.svg)](https://github.com/Monteiro-David/LoveLace/actions/workflows/ci.yaml)
 
 ## Sommaire
 
