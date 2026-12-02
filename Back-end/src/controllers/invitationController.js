@@ -11,7 +11,7 @@ export const postInvitation = async (req, res) => {
 
     const invitation = await creerInvitationService(
       idEvenement,
-      utilisateur_id,
+      utilisateur_id
     );
 
     return res.status(201).json(invitation);
@@ -50,7 +50,7 @@ export const putReponseInvitation = async (req, res) => {
     const invitation = await repondreInvitationService(
       idInvitation,
       statut,
-      idUtilisateur,
+      idUtilisateur
     );
 
     return res.status(200).json(invitation);

@@ -17,7 +17,7 @@ export const creerEvenementService = async (
   description,
   categorie,
   utilisateur_id,
-  groupe_id,
+  groupe_id
 ) => {
   if (
     !titre ||
@@ -33,7 +33,7 @@ export const creerEvenementService = async (
   if (new Date(date) < new Date()) {
     throw new ErreurHttp(
       400,
-      "La date de l'événement ne peut pas être dans le passé",
+      "La date de l'événement ne peut pas être dans le passé"
     );
   }
   const evenement = await evenementModel.creerEvenement(
@@ -43,7 +43,7 @@ export const creerEvenementService = async (
     description,
     categorie,
     utilisateur_id,
-    groupe_id,
+    groupe_id
   );
   return evenement;
 };
@@ -64,7 +64,7 @@ export const modifierEvenementService = async (
   idEvenement,
   date,
   lieu,
-  status_final,
+  status_final
 ) => {
   if (!idEvenement) {
     throw new ErreurHttp(400, "L'ID de l'événement est requis");
@@ -89,14 +89,14 @@ export const modifierEvenementService = async (
   if (new Date(dateAUtiliser) < new Date()) {
     throw new ErreurHttp(
       400,
-      "La date de l'événement ne peut pas être dans le passé",
+      "La date de l'événement ne peut pas être dans le passé"
     );
   }
   const evenementModifier = await evenementModel.modifierEvenement(
     idEvenement,
     dateAUtiliser,
     lieuAUtiliser,
-    statutAUtiliser,
+    statutAUtiliser
   );
   return evenementModifier;
 };
@@ -127,7 +127,7 @@ export const creerPropositionService = async (idEvenement, type, valeur) => {
   if (!idEvenement || !["date", "lieu"].includes(type) || !valeur) {
     throw new ErreurHttp(
       400,
-      "Un événement, un type (date ou lieu) et une valeur sont requis",
+      "Un événement, un type (date ou lieu) et une valeur sont requis"
     );
   }
 
@@ -160,13 +160,13 @@ export const definirChoixFinalService = async (idEvenement, statusFinal) => {
   if (!idEvenement || !statutsAutorises.includes(statusFinal)) {
     throw new ErreurHttp(
       400,
-      "Un identifiant d'événement et un statut confirmé ou annulé sont requis",
+      "Un identifiant d'événement et un statut confirmé ou annulé sont requis"
     );
   }
 
   const evenement = await evenementModel.definirChoixFinal(
     idEvenement,
-    statusFinal,
+    statusFinal
   );
 
   if (!evenement) {

@@ -58,8 +58,8 @@ describe("Contrôleurs des routes groupes (100% Jest)", () => {
 
     expect(res.status).toHaveBeenCalledWith(500);
     expect(res.json).toHaveBeenCalledWith({
-        success: false,
-        message: "Connexion perdue",
+      success: false,
+      message: "Connexion perdue",
     });
   });
 
@@ -74,11 +74,16 @@ describe("Contrôleurs des routes groupes (100% Jest)", () => {
 
     await groupeController.CreerGroupeController(req, res);
 
-    expect(mockCreerGroupeService).toHaveBeenCalledWith("Soirée", "Chez moi", 1);
+    expect(mockCreerGroupeService).toHaveBeenCalledWith(
+      "Soirée",
+      "Chez moi",
+      1
+    );
     expect(res.status).toHaveBeenCalledWith(201);
     expect(res.json).toHaveBeenCalledWith({
       success: true,
-      message: "Groupe créé avec succès et créateur ajouté comme admin avec succès",
+      message:
+        "Groupe créé avec succès et créateur ajouté comme admin avec succès",
       data: nouveauGroupe,
     });
   });
@@ -123,8 +128,8 @@ describe("Contrôleurs des routes groupes (100% Jest)", () => {
 
     expect(res.status).toHaveBeenCalledWith(404);
     expect(res.json).toHaveBeenCalledWith({
-        success: false,
-        message: "Groupe non trouvé",
+      success: false,
+      message: "Groupe non trouvé",
     });
   });
 
@@ -139,7 +144,11 @@ describe("Contrôleurs des routes groupes (100% Jest)", () => {
 
     await groupeController.ModifierGroupeController(req, res);
 
-    expect(mockModifierGroupeService).toHaveBeenCalledWith("3", "Nouveau nom", "Maj");
+    expect(mockModifierGroupeService).toHaveBeenCalledWith(
+      "3",
+      "Nouveau nom",
+      "Maj"
+    );
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.json).toHaveBeenCalledWith({
       success: true,
@@ -206,8 +215,8 @@ describe("Contrôleurs des routes groupes (100% Jest)", () => {
 
     expect(res.status).toHaveBeenCalledWith(409);
     expect(res.json).toHaveBeenCalledWith({
-        success: false,
-        message: "Cet utilisateur est déjà membre de ce groupe",
+      success: false,
+      message: "Cet utilisateur est déjà membre de ce groupe",
     });
   });
 
@@ -222,7 +231,11 @@ describe("Contrôleurs des routes groupes (100% Jest)", () => {
 
     await groupeController.ModifierroleController(req, res);
 
-    expect(mockModifierRoleMembreService).toHaveBeenCalledWith("3", "8", "admin");
+    expect(mockModifierRoleMembreService).toHaveBeenCalledWith(
+      "3",
+      "8",
+      "admin"
+    );
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.json).toHaveBeenCalledWith({
       success: true,

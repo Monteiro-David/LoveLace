@@ -40,7 +40,7 @@ export const getInvitationsParUtilisateur = async (idUtilisateur) => {
 export const repondreInvitation = async (
   idInvitation,
   statut,
-  idUtilisateur,
+  idUtilisateur
 ) => {
   const query = `
     UPDATE invitation

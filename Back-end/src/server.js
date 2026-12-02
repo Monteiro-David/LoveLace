@@ -31,7 +31,7 @@ for (const key of portVariables) {
 
 if (!process.env.JWT_SECRET) {
   console.error(
-    "JWT_SECRET manquant : copie .env.exemple en .env et definissez JWT_SECRET",
+    "JWT_SECRET manquant : copie .env.exemple en .env et definissez JWT_SECRET"
   );
   process.exit(1);
 }
