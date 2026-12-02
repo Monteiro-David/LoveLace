@@ -3,7 +3,7 @@ import globals from "globals";
 
 export default [
   {
-    ignores: ["node_modules/**"]
+    ignores: ["node_modules/**"],
   },
   js.configs.recommended,
   {
@@ -11,7 +11,7 @@ export default [
     languageOptions: {
       globals: {
         ...globals.node,
-        ...globals.jest
+        ...globals.jest,
       },
     },
     rules: {
@@ -19,7 +19,7 @@ export default [
       "no-console": "warn",
       "no-unreachable": "error",
       eqeqeq: ["error", "always"],
-      "prefer-const": "error"
-    }
-  }
+      "prefer-const": "error",
+    },
+  },
 ];
