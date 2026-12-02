@@ -1,11 +1,11 @@
-import { useEffect, useState, useCallback } from "react";
-import { useAuth } from "../../context/useAuth.js";
-import "./TableauDeBord.css";
+import { useEffect, useState, useCallback } from 'react';
+import { useAuth } from '../../context/useAuth.js';
+import './TableauDeBord.css';
 
 async function appelerApi(url, options = {}) {
   const res = await fetch(url, {
-    credentials: "include",
-    headers: { "Content-Type": "application/json", ...options.headers },
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json', ...options.headers },
     ...options,
   });
   const donnees = await res.json().catch(() => ({}));
@@ -36,15 +36,15 @@ export function TableauDeBord({ onOuvrirCreationGroupe }) {
   const [evenements, setEvenements] = useState([]);
   const [invitations, setInvitations] = useState([]);
   const [chargement, setChargement] = useState(true);
-  const [erreur, setErreur] = useState("");
+  const [erreur, setErreur] = useState('');
   const [reponseEnCoursId, setReponseEnCoursId] = useState(null);
 
   const rafraichirDonnees = useCallback(async () => {
-    setErreur("");
+    setErreur('');
     try {
       const [repGroupes, repEvenements] = await Promise.all([
-        appelerApi("/api/groupe"),
-        appelerApi("/api/evenements"),
+        appelerApi('/api/groupe'),
+        appelerApi('/api/evenements'),
       ]);
 
       const listeGroupes = repGroupes.data ?? repGroupes ?? [];
@@ -54,14 +54,14 @@ export function TableauDeBord({ onOuvrirCreationGroupe }) {
       setEvenements(trierProchainsEvenements(listeEvenements));
       setInvitations([]);
     } catch (err) {
-      setErreur(err.message || "Impossible de charger le tableau de bord.");
+      setErreur(err.message || 'Impossible de charger le tableau de bord.');
     }
   }, []);
 
   useEffect(() => {
     let actif = true;
 
-    Promise.all([appelerApi("/api/groupe"), appelerApi("/api/evenements")])
+    Promise.all([appelerApi('/api/groupe'), appelerApi('/api/evenements')])
       .then(([repGroupes, repEvenements]) => {
         if (!actif) return;
         const listeGroupes = repGroupes.data ?? repGroupes ?? [];
@@ -70,11 +70,11 @@ export function TableauDeBord({ onOuvrirCreationGroupe }) {
         setGroupes(listeGroupes);
         setEvenements(trierProchainsEvenements(listeEvenements));
         setInvitations([]);
-        setErreur("");
+        setErreur('');
       })
       .catch((err) => {
         if (!actif) return;
-        setErreur(err.message || "Impossible de charger le tableau de bord.");
+        setErreur(err.message || 'Impossible de charger le tableau de bord.');
       })
       .finally(() => {
         if (actif) {
@@ -88,14 +88,14 @@ export function TableauDeBord({ onOuvrirCreationGroupe }) {
   }, []);
 
   const gererClicCreationGroupe = () => {
-    if (typeof onOuvrirCreationGroupe === "function") {
+    if (typeof onOuvrirCreationGroupe === 'function') {
       onOuvrirCreationGroupe(rafraichirDonnees);
     }
   };
 
   const repondreInvitation = async (invitationId, acceptee) => {
     setReponseEnCoursId(invitationId);
-    setErreur("");
+    setErreur('');
     try {
       // À brancher dès que la route back-end d'acceptation/refus d'invitation est créée
       setInvitations((prev) =>
@@ -105,37 +105,35 @@ export function TableauDeBord({ onOuvrirCreationGroupe }) {
         await rafraichirDonnees();
       }
     } catch (err) {
-      setErreur(
-        err.message || "Impossible de répondre à cette invitation."
-      );
+      setErreur(err.message || 'Impossible de répondre à cette invitation.');
     } finally {
       setReponseEnCoursId(null);
     }
   };
 
   const formaterDate = (dateStr) => {
-    if (!dateStr) return "Date à définir";
-    return new Date(dateStr).toLocaleDateString("fr-FR", {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
+    if (!dateStr) return 'Date à définir';
+    return new Date(dateStr).toLocaleDateString('fr-FR', {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
     });
   };
 
-  const prenomAffichage = utilisateur?.prenom || utilisateur?.pseudo || "";
+  const prenomAffichage = utilisateur?.prenom || utilisateur?.pseudo || '';
 
   return (
     <div className="dashboard-conteneur">
       <header className="dashboard-entete">
         <h1>
-          Bonjour {prenomAffichage ? `${prenomAffichage} !` : "et bienvenue !"}
+          Bonjour {prenomAffichage ? `${prenomAffichage} !` : 'et bienvenue !'}
         </h1>
         <p>
-          Retrouve ici tes groupes, tes prochains événements et tes invitations en
-          attente.
+          Retrouve ici tes groupes, tes prochains événements et tes invitations
+          en attente.
         </p>
       </header>
 
@@ -169,7 +167,10 @@ export function TableauDeBord({ onOuvrirCreationGroupe }) {
             ) : (
               <ul className="liste-cartes">
                 {groupes.map((groupe) => (
-                  <li key={groupe.id ?? groupe.groupe_id} className="carte-item">
+                  <li
+                    key={groupe.id ?? groupe.groupe_id}
+                    className="carte-item"
+                  >
                     <div className="carte-item-haut">
                       <strong>{groupe.titre || groupe.nom}</strong>
                       {groupe.role && (
@@ -198,7 +199,7 @@ export function TableauDeBord({ onOuvrirCreationGroupe }) {
                 {evenements.map((ev) => (
                   <li key={ev.id ?? ev.id_evenement} className="carte-item">
                     <div className="carte-item-haut">
-                      <strong>{ev.titre || ev.nom || "Événement"}</strong>
+                      <strong>{ev.titre || ev.nom || 'Événement'}</strong>
                       {(ev.status_final || ev.statut) && (
                         <span className="badge">
                           {ev.status_final || ev.statut}
@@ -207,7 +208,7 @@ export function TableauDeBord({ onOuvrirCreationGroupe }) {
                     </div>
                     <p className="meta-ligne">
                       {formaterDate(ev.date || ev.date_evenement)}
-                      {ev.lieu ? ` • ${ev.lieu}` : ""}
+                      {ev.lieu ? ` • ${ev.lieu}` : ''}
                     </p>
                     {ev.description && <p>{ev.description}</p>}
                   </li>
@@ -235,7 +236,7 @@ export function TableauDeBord({ onOuvrirCreationGroupe }) {
                     inv.evenement_titre ||
                     inv.titre ||
                     inv.nom ||
-                    "Invitation";
+                    'Invitation';
                   const occupe = reponseEnCoursId === id;
 
                   return (

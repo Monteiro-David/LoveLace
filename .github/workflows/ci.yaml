@@ -44,6 +44,10 @@ jobs:
       - name: Linter le Front-end
         working-directory: Front-end
         run: npm run lint
+      
+      - name: Verification du format
+        working-directory: Front-end
+        run: npm run format:check
 
       - name: Builder le Front-end
         working-directory: Front-end
