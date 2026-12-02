@@ -4,12 +4,10 @@ updates:
     directory: "/Back-end"
     schedule:
       interval: "weekly"
-
   - package-ecosystem: "npm"
     directory: "/Front-end"
     schedule:
       interval: "weekly"
-
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
