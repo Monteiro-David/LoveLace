@@ -1,5 +1,6 @@
 # Joya 
 [![CI](https://github.com/Monteiro-David/LoveLace/actions/workflows/ci.yaml/badge.svg)](https://github.com/Monteiro-David/LoveLace/actions/workflows/ci.yaml)
+[![Audit & Fix](https://github.com/Monteiro-David/LoveLace/actions/workflows/audit-fix.yaml/badge.svg)](https://github.com/Monteiro-David/LoveLace/actions/workflows/audit-fix.yaml)
 
 ## Sommaire
 
