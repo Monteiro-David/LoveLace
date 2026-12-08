@@ -1,3 +1,4 @@
+
 import './connexion.css';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -28,7 +29,7 @@ const Connexion = () => {
   };
 
   return (
-    <main>
+    <main className="carte-form page-connexion">
       <h1>Bienvenue sur Joya</h1>
       <p>Connecte-toi pour créer des événements avec tes proches.</p>
 

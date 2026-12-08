@@ -1,0 +1,71 @@
+
+.pop-creer-groupe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.pop-creer-groupe-contenu {
+  position: relative;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 15px;
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.pop-creer-groupe-contenu h2 {
+  color: #172b4d;
+  text-align: center;
+}
+
+.pop-creer-groupe-contenu label {
+  color: #172b4d;
+  font-weight: bold;
+}
+
+.pop-creer-groupe-contenu form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.pop-creer-groupe-contenu input {
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.pop-creer-groupe-contenu button[type="submit"] {
+  background-color: #d5a52c;
+  color: #172b4d;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.fermer-popup {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  color: #172b4d;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.fermer-popup:hover {
+  color: #d5a52c;
+}
