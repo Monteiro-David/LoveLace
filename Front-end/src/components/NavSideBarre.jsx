@@ -18,7 +18,7 @@ export function NavigationEtPanneauLateral() {
         <nav>
           <ul>
             <li>
-              <Link to="/">Accueil</Link>
+              <Link to="/tableau-de-bord">Accueil</Link>
             </li>
             <li>
               <Link to="/groupes">Mes Groupes</Link>
