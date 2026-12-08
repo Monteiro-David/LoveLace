@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth.js';
 import './TableauDeBord.css';
 
@@ -31,6 +32,7 @@ function trierProchainsEvenements(listeEvenements) {
 
 export function TableauDeBord({ onOuvrirCreationGroupe }) {
   const { utilisateur } = useAuth();
+  const navigate = useNavigate();
 
   const [groupes, setGroupes] = useState([]);
   const [evenements, setEvenements] = useState([]);
@@ -170,6 +172,17 @@ export function TableauDeBord({ onOuvrirCreationGroupe }) {
                   <li
                     key={groupe.id ?? groupe.groupe_id}
                     className="carte-item"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() =>
+                      navigate(`/groupe/${groupe.id ?? groupe.groupe_id}`)
+                    }
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        navigate(`/groupe/${groupe.id ?? groupe.groupe_id}`);
+                      }
+                    }}
                   >
                     <div className="carte-item-haut">
                       <strong>{groupe.titre || groupe.nom}</strong>

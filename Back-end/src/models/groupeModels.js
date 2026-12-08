@@ -39,9 +39,20 @@ export const CreerGroupeParId = async (titre, description, utilisateur_id) => {
 };
 
 export const DetailGroupeParId = async (groupe_id) => {
-  const query = `SELECT * FROM groupe WHERE id = $1`;
+  const query = `
+    SELECT 
+      g.*,
+      COUNT(ug.utilisateur_id)::int AS nombre_membres
+    FROM groupe g
+    LEFT JOIN utilisateur_groupe ug 
+      ON g.id = ug.groupe_id
+    WHERE g.id = $1
+    GROUP BY g.id
+  `;
+
   const values = [groupe_id];
   const result = await pool.query(query, values);
+
   return result.rows[0];
 };
 
