@@ -1,5 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { appelerApi } from '../../api/client.js';
+
+function maintenantPourInput() {
+  const date = new Date();
+
+  date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+
+  return date.toISOString().slice(0, 16);
+}
 
 export function CreationEvenement() {
   const navigate = useNavigate();
@@ -21,18 +30,7 @@ export function CreationEvenement() {
   useEffect(() => {
     async function chargerGroupes() {
       try {
-        const reponse = await fetch('/api/groupe', {
-          credentials: 'include',
-        });
-
-        const donnees = await reponse.json();
-
-        if (!reponse.ok) {
-          throw new Error(
-            donnees.message || 'Impossible de charger les groupes.'
-          );
-        }
-
+        const donnees = await appelerApi('/api/groupe');
         setGroupes(donnees.data ?? []);
       } catch (error) {
         setErreur(error.message);
@@ -59,26 +57,14 @@ export function CreationEvenement() {
     setEnvoi(true);
 
     try {
-      const reponse = await fetch('/api/evenements', {
+      const evenement = await appelerApi('/api/evenements', {
         method: 'POST',
-        credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-        },
         body: JSON.stringify({
           ...formulaire,
           date: new Date(formulaire.date).toISOString(),
           groupe_id: Number(formulaire.groupe_id),
         }),
       });
-
-      const evenement = await reponse.json();
-
-      if (!reponse.ok) {
-        throw new Error(
-          evenement.message || 'Impossible de créer l’événement.'
-        );
-      }
 
       navigate(`/evenements/${evenement.id}`);
     } catch (error) {
@@ -127,6 +113,7 @@ export function CreationEvenement() {
               id="date"
               name="date"
               type="datetime-local"
+              min={maintenantPourInput()}
               value={formulaire.date}
               onChange={gererChangement}
               required
@@ -183,5 +170,3 @@ export function CreationEvenement() {
     </main>
   );
 }
-
-export default CreationEvenement;

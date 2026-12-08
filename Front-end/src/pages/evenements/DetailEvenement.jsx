@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { appelerApi } from '../../api/client.js';
 
 export function DetailEvenement() {
   const { id } = useParams();
@@ -9,29 +10,37 @@ export function DetailEvenement() {
   const [erreur, setErreur] = useState('');
 
   useEffect(() => {
+    let ignorer = false;
+
     async function chargerEvenement() {
+      setChargement(true);
+      setErreur('');
+      setEvenement(null);
+
       try {
-        const reponse = await fetch(`/api/evenements/${id}`, {
-          credentials: 'include',
-        });
+        // utiliser le client API commun
+        const donnees = await appelerApi(`/api/evenements/${id}`);
 
-        const donnees = await reponse.json();
-
-        if (!reponse.ok) {
-          throw new Error(
-            donnees.message || "Impossible de charger l'événement."
-          );
+        if (!ignorer) {
+          setEvenement(donnees);
         }
-
-        setEvenement(donnees);
       } catch (error) {
-        setErreur(error.message);
+        if (!ignorer) {
+          setErreur(error.message);
+        }
       } finally {
-        setChargement(false);
+        if (!ignorer) {
+          setChargement(false);
+        }
       }
     }
 
     chargerEvenement();
+
+    // éviter les mises à jour avec une ancienne requête
+    return () => {
+      ignorer = true;
+    };
   }, [id]);
 
   if (chargement) {
@@ -56,34 +65,27 @@ export function DetailEvenement() {
   return (
     <main>
       <Link to="/tableau-de-bord">Retour au tableau de bord</Link>
-
       <h1>{evenement.titre}</h1>
-
       <p>
         <strong>Description :</strong> {evenement.description}
       </p>
-
       <p>
         <strong>Date :</strong> {dateEvenement.toLocaleString('fr-FR')}
       </p>
-
       <p>
         <strong>Lieu :</strong> {evenement.lieu}
       </p>
-
       <p>
         <strong>Catégorie :</strong> {evenement.categorie}
       </p>
-
+      // afficher le nom du groupe
       <p>
-        <strong>Groupe :</strong> {evenement.groupe_id}
+        <strong>Groupe :</strong> {evenement.groupe_titre}
       </p>
-
       <p>
-        <strong>Statut :</strong> {evenement.status_final}
+        <strong>Statut :</strong>{' '}
+        {evenement.status_final ?? 'En attente de validation'}
       </p>
     </main>
   );
 }
-
-export default DetailEvenement;

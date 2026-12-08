@@ -27,7 +27,7 @@ export const getEvenements = async (req, res) => {
   }
 };
 
-export const postEvenement = async (req, res) => {
+export const postEvenement = async (req, res, next) => {
   try {
     const { titre, date, lieu, description, categorie, groupe_id } = req.body;
 
@@ -45,12 +45,7 @@ export const postEvenement = async (req, res) => {
 
     return res.status(201).json(evenement);
   } catch (error) {
-    console.error("Erreur lors de la création de l'événement :", error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Erreur lors de la création de l'événement",
-    });
+    next(error);
   }
 };
 
