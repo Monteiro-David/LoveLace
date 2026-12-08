@@ -44,7 +44,7 @@
   color: var(--text-main);
 }
 
-.page-connexion button[type="submit"] {
+.page-connexion button[type='submit'] {
   background-color: var(--primary);
   color: white;
   border: none;
@@ -56,7 +56,7 @@
   margin-top: 8px;
 }
 
-.page-connexion button[type="button"] {
+.page-connexion button[type='button'] {
   background-color: transparent;
   color: var(--primary);
   border: 1px solid var(--border-color);

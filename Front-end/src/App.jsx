@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Connexion from './pages/connexion/connexion.jsx';
@@ -33,9 +32,7 @@ function App() {
         element={
           <RouteProteger>
             <LayoutPrincipal>
-              <TableauDeBord
-                onOuvrirCreationGroupe={ouvrirCreationGroupe}
-              />
+              <TableauDeBord onOuvrirCreationGroupe={ouvrirCreationGroupe} />
 
               {afficherPopup && (
                 <PopCreerGroupe

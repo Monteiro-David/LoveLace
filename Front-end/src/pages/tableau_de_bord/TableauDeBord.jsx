@@ -174,7 +174,9 @@ export function TableauDeBord({ onOuvrirCreationGroupe }) {
                     className="carte-item"
                     role="button"
                     tabIndex={0}
-                    onClick={() => navigate(`/groupe/${groupe.id ?? groupe.groupe_id}`)}
+                    onClick={() =>
+                      navigate(`/groupe/${groupe.id ?? groupe.groupe_id}`)
+                    }
                     onKeyDown={(event) => {
                       if (event.key === 'Enter' || event.key === ' ') {
                         event.preventDefault();

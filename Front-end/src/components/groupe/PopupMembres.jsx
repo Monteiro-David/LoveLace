@@ -1,10 +1,9 @@
-import "./PopupMembre.css";
+import './PopupMembre.css';
 
 const PopupMembres = ({ fermer, membres = [] }) => {
   return (
     <div className="popup-membres-overlay">
       <div className="popup-membres-contenu">
-
         <button
           type="button"
           className="popup-membres-fermer"
@@ -27,7 +26,6 @@ const PopupMembres = ({ fermer, membres = [] }) => {
             ))}
           </ul>
         )}
-
       </div>
     </div>
   );
