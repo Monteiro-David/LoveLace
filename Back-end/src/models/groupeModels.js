@@ -38,7 +38,6 @@ export const CreerGroupeParId = async (titre, description, utilisateur_id) => {
   return nouveauGroupe;
 };
 
-
 export const DetailGroupeParId = async (groupe_id) => {
   const query = `
     SELECT 
