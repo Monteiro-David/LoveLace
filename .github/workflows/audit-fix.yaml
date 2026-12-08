@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "0 12 * * 1"
   workflow_dispatch:
+  workflow_run:
+    workflows: ["securite"]
+    types: [completed]
 
 permissions:
   contents: write
@@ -11,6 +14,7 @@ permissions:
 
 jobs:
   audit-et-fix:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'failure' }} 
     runs-on: ubuntu-latest
     steps:
       - name: Check du dépôt
