@@ -1,109 +1,138 @@
 import * as groupeModel from "../models/groupeModels.js";
 
 export const ListeGroupeService = async (utilisateur_id) => {
-    const listeGroupe = await groupeModel.ListeGroupeParId(utilisateur_id);
-    return listeGroupe;
+  const listeGroupe = await groupeModel.ListeGroupeParId(utilisateur_id);
+  return listeGroupe;
 };
 
-export const CreerGroupeService = async (titre, description, utilisateur_id) => {
-    if (!titre || !utilisateur_id) {
-        const error = new Error("Tous les champs sont requis");
-        error.status = 400;
-        throw error;
-    }
-    
-    const nouveauGroupe = await groupeModel.CreerGroupeParId(titre, description,utilisateur_id);
-    return nouveauGroupe;
+export const CreerGroupeService = async (
+  titre,
+  description,
+  utilisateur_id
+) => {
+  if (!titre || !utilisateur_id) {
+    const error = new Error("Tous les champs sont requis");
+    error.status = 400;
+    throw error;
+  }
+
+  const nouveauGroupe = await groupeModel.CreerGroupeParId(
+    titre,
+    description,
+    utilisateur_id
+  );
+  return nouveauGroupe;
 };
 
 export const DetailGroupeService = async (groupe_id) => {
-    const detailGroupe = await groupeModel.DetailGroupeParId(groupe_id);
-    if (!detailGroupe) {
-        const error = new Error("Groupe non trouvé");
-        error.status = 404;
-        throw error;
-    }
-    return detailGroupe;
+  const detailGroupe = await groupeModel.DetailGroupeParId(groupe_id);
+  if (!detailGroupe) {
+    const error = new Error("Groupe non trouvé");
+    error.status = 404;
+    throw error;
+  }
+  return detailGroupe;
 };
 
 export const ModifierGroupeService = async (groupe_id, titre, description) => {
-    if (!titre) {
-        const error = new Error("Le titre est requis");
-        error.status = 400;
-        throw error;
-    }
-    const groupeModifier = await groupeModel.ModifierGroupeParId(groupe_id, titre, description);
-    if (!groupeModifier) {
-        const error = new Error("Groupe non trouvé")
-        error.status = 404;
-        throw error;
-    }
+  if (!titre) {
+    const error = new Error("Le titre est requis");
+    error.status = 400;
+    throw error;
+  }
+  const groupeModifier = await groupeModel.ModifierGroupeParId(
+    groupe_id,
+    titre,
+    description
+  );
+  if (!groupeModifier) {
+    const error = new Error("Groupe non trouvé");
+    error.status = 404;
+    throw error;
+  }
 
-    return groupeModifier;
+  return groupeModifier;
 };
 
 export const SupprimerGroupeService = async (groupe_id) => {
-    const groupeSupprimer = await groupeModel.SupprimerGroupeParId(groupe_id);
-    if (!groupeSupprimer) {
-        const error = new Error("Groupe non trouvé");
-        error.status = 404
-        throw error;
-    }
-    return groupeSupprimer
+  const groupeSupprimer = await groupeModel.SupprimerGroupeParId(groupe_id);
+  if (!groupeSupprimer) {
+    const error = new Error("Groupe non trouvé");
+    error.status = 404;
+    throw error;
+  }
+  return groupeSupprimer;
 };
 
 export const ListeMembreService = async (groupe_id) => {
-    const membres = await groupeModel.ListeMembreParId(groupe_id);
-    if (!membres || membres.length === 0) {
-        const error = new Error("Aucun membre trouvé pour ce groupe");
-        error.status = 404
-        throw error;
-    }
-    return membres;
+  const membres = await groupeModel.ListeMembreParId(groupe_id);
+  if (!membres || membres.length === 0) {
+    const error = new Error("Aucun membre trouvé pour ce groupe");
+    error.status = 404;
+    throw error;
+  }
+  return membres;
 };
 
 export const InviteMembreService = async (groupe_id, utilisateur_id) => {
-    if (!utilisateur_id) {
-        const error = new Error("L'identifiant de l'utilisateur est requis");
-        error.status = 400;
-        throw error;
+  if (!utilisateur_id) {
+    const error = new Error("L'identifiant de l'utilisateur est requis");
+    error.status = 400;
+    throw error;
+  }
+
+  try {
+    const invitation = await groupeModel.InviteMembreParId(
+      utilisateur_id,
+      groupe_id
+    );
+    return invitation;
+  } catch (error) {
+    if (error.code === "23505") {
+      const dejaMembre = new Error(
+        "Cet utilisateur est déjà membre de ce groupe"
+      );
+      dejaMembre.status = 409;
+      throw dejaMembre;
     }
-    
-    try {
-        const invitation = await groupeModel.InviteMembreParId(utilisateur_id, groupe_id );
-        return invitation
-        
-    } catch (error) {
-        if (error.code === '23505') {
-            const dejaMembre = new Error("Cet utilisateur est déjà membre de ce groupe");
-            dejaMembre.status = 409;
-            throw dejaMembre;
-        }
-        throw error;
-    }
+    throw error;
+  }
 };
 
-export const ModifierRoleMembreService = async (groupe_id, utilisateur_id, role) => {
-    if (!role ||!["admin", "membre"].includes(role)) {
-        const error = new Error("Rôle invalide. Les rôles valides sont 'admin' et 'membre'.");
-        error.status = 400;
-        throw error;
-    }
-    const roleMembre = await groupeModel.ModifierRoleMembreParId(groupe_id, utilisateur_id, role);
-    if (!roleMembre) {
-        const error = new Error("Association groupe-utilisateur non trouvée");
-        error.status = 404
-        throw error;
-    }
-    return roleMembre;
-}
+export const ModifierRoleMembreService = async (
+  groupe_id,
+  utilisateur_id,
+  role
+) => {
+  if (!role || !["admin", "membre"].includes(role)) {
+    const error = new Error(
+      "Rôle invalide. Les rôles valides sont 'admin' et 'membre'."
+    );
+    error.status = 400;
+    throw error;
+  }
+  const roleMembre = await groupeModel.ModifierRoleMembreParId(
+    groupe_id,
+    utilisateur_id,
+    role
+  );
+  if (!roleMembre) {
+    const error = new Error("Association groupe-utilisateur non trouvée");
+    error.status = 404;
+    throw error;
+  }
+  return roleMembre;
+};
 
 export const QuitterGroupeService = async (groupe_id, utilisateur_id) => {
-    const supprime = await groupeModel.QuitterGroupeParId(groupe_id, utilisateur_id);    
-    if (!supprime) {
-        const error = new Error("Membre non trouvé dans le groupe");
-        error.status = 404;
-        throw error;
-    }
-    return supprime;
-}
+  const supprime = await groupeModel.QuitterGroupeParId(
+    groupe_id,
+    utilisateur_id
+  );
+  if (!supprime) {
+    const error = new Error("Membre non trouvé dans le groupe");
+    error.status = 404;
+    throw error;
+  }
+  return supprime;
+};

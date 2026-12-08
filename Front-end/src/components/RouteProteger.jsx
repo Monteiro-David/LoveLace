@@ -1,6 +1,5 @@
 import { Navigate, useLocation } from 'react-router';
-import { useAuth } from '../context/AuthContext.jsx';
-
+import { useAuth } from '../context/useAuth.js';
 
 export function RouteProteger({ children: enfants }) {
   const { utilisateur, chargement } = useAuth();
