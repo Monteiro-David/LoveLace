@@ -17,9 +17,15 @@ export function NavigationEtPanneauLateral() {
         <h1>Joya</h1>
         <nav>
           <ul>
-            <li><Link to="/">Accueil</Link></li>
-            <li><Link to="/groupes">Mes Groupes</Link></li>
-            <li><Link to="/evenement">Mes Événements</Link></li>
+            <li>
+              <Link to="/tableau-de-bord">Accueil</Link>
+            </li>
+            <li>
+              <Link to="/groupes">Mes Groupes</Link>
+            </li>
+            <li>
+              <Link to="/evenement">Mes Événements</Link>
+            </li>
           </ul>
         </nav>
       </aside>
