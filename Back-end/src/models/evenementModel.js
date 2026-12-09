@@ -62,6 +62,7 @@ export const creerEvenement = async (
   return result.rows[0];
 };
 
+// récupérer le nom du groupe associé à l'événement
 export const getEvenementParId = async (idEvenement) => {
   const query = `
         SELECT
@@ -73,8 +74,10 @@ export const getEvenementParId = async (idEvenement) => {
             e.categorie,
             e.status_final,
             e.utilisateur_id,
-            e.groupe_id
+            e.groupe_id,
+            g.titre AS groupe_titre
         FROM evenement e
+        JOIN groupe g ON g.id = e.groupe_id
         WHERE e.id = $1
     `;
 
