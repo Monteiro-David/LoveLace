@@ -49,6 +49,20 @@ describe("Contrôleurs des routes groupes (100% Jest)", () => {
     expect(res.json).toHaveBeenCalledWith({ success: true, data: groupes });
   });
 
+  it("ListeGroupeController retourne 500 en cas d'erreur inattendue", async () => {
+    const req = { utilisateur: { id: 1 } };
+    const res = creerRes();
+    mockListeGroupeService.mockRejectedValue(new Error("Connexion perdue"));
+
+    await groupeController.ListeGroupeController(req, res);
+
+    expect(res.status).toHaveBeenCalledWith(500);
+    expect(res.json).toHaveBeenCalledWith({
+      success: false,
+      message: "Connexion perdue",
+    });
+  });
+
   it("CreerGroupeController retourne 201 quand le groupe est créé", async () => {
     const req = {
       utilisateur: { id: 1 },
@@ -60,11 +74,16 @@ describe("Contrôleurs des routes groupes (100% Jest)", () => {
 
     await groupeController.CreerGroupeController(req, res);
 
-    expect(mockCreerGroupeService).toHaveBeenCalledWith("Soirée", "Chez moi", 1);
+    expect(mockCreerGroupeService).toHaveBeenCalledWith(
+      "Soirée",
+      "Chez moi",
+      1
+    );
     expect(res.status).toHaveBeenCalledWith(201);
     expect(res.json).toHaveBeenCalledWith({
       success: true,
-      message: "Groupe créé avec succès et créateur ajouté comme admin avec succès",
+      message:
+        "Groupe créé avec succès et créateur ajouté comme admin avec succès",
       data: nouveauGroupe,
     });
   });
@@ -98,6 +117,22 @@ describe("Contrôleurs des routes groupes (100% Jest)", () => {
     expect(res.json).toHaveBeenCalledWith({ success: true, data: detail });
   });
 
+  it("DetailGroupeController retourne 404 si le groupe n'existe pas", async () => {
+    const req = { params: { groupe_id: "999" } };
+    const res = creerRes();
+    const erreur = new Error("Groupe non trouvé");
+    erreur.status = 404;
+    mockDetailGroupeService.mockRejectedValue(erreur);
+
+    await groupeController.DetailGroupeController(req, res);
+
+    expect(res.status).toHaveBeenCalledWith(404);
+    expect(res.json).toHaveBeenCalledWith({
+      success: false,
+      message: "Groupe non trouvé",
+    });
+  });
+
   it("ModifierGroupeController retourne 200 après modification", async () => {
     const req = {
       params: { groupe_id: "3" },
@@ -109,7 +144,11 @@ describe("Contrôleurs des routes groupes (100% Jest)", () => {
 
     await groupeController.ModifierGroupeController(req, res);
 
-    expect(mockModifierGroupeService).toHaveBeenCalledWith("3", "Nouveau nom", "Maj");
+    expect(mockModifierGroupeService).toHaveBeenCalledWith(
+      "3",
+      "Nouveau nom",
+      "Maj"
+    );
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.json).toHaveBeenCalledWith({
       success: true,
@@ -165,6 +204,22 @@ describe("Contrôleurs des routes groupes (100% Jest)", () => {
     });
   });
 
+  it("InviteMembreController retourne 409 si l'utilisateur est déjà membre", async () => {
+    const req = { params: { groupe_id: "2" }, body: { utilisateur_id: 8 } };
+    const res = creerRes();
+    const erreur = new Error("Cet utilisateur est déjà membre de ce groupe");
+    erreur.status = 409;
+    mockInviteMembreService.mockRejectedValue(erreur);
+
+    await groupeController.InviteMembreController(req, res);
+
+    expect(res.status).toHaveBeenCalledWith(409);
+    expect(res.json).toHaveBeenCalledWith({
+      success: false,
+      message: "Cet utilisateur est déjà membre de ce groupe",
+    });
+  });
+
   it("ModifierroleController retourne 200 après mise à jour du rôle", async () => {
     const req = {
       params: { groupe_id: "3", utilisateur_id: "8" },
@@ -176,7 +231,11 @@ describe("Contrôleurs des routes groupes (100% Jest)", () => {
 
     await groupeController.ModifierroleController(req, res);
 
-    expect(mockModifierRoleMembreService).toHaveBeenCalledWith("3", "8", "admin");
+    expect(mockModifierRoleMembreService).toHaveBeenCalledWith(
+      "3",
+      "8",
+      "admin"
+    );
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.json).toHaveBeenCalledWith({
       success: true,

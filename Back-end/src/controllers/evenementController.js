@@ -40,7 +40,7 @@ export const postEvenement = async (req, res) => {
       description,
       categorie,
       utilisateur_id,
-      groupe_id,
+      groupe_id
     );
 
     return res.status(201).json(evenement);
@@ -85,7 +85,7 @@ export const putEvenement = async (req, res) => {
       idEvenement,
       date,
       lieu,
-      status_final,
+      status_final
     );
 
     if (!evenement) {
@@ -132,7 +132,7 @@ export const deleteEvenement = async (req, res) => {
 export const getPropositionsEvenement = async (req, res) => {
   try {
     const propositions = await listerPropositionsParEvenementService(
-      req.params.id_evenement,
+      req.params.id_evenement
     );
 
     return res.status(200).json(propositions);
@@ -151,7 +151,7 @@ export const postPropositionEvenement = async (req, res) => {
     const proposition = await creerPropositionService(
       req.params.id_evenement,
       type,
-      valeur,
+      valeur
     );
 
     return res.status(201).json(proposition);
@@ -166,7 +166,7 @@ export const postPropositionEvenement = async (req, res) => {
 export const postVoteProposition = async (req, res) => {
   try {
     const proposition = await voterPourPropositionService(
-      req.params.id_proposition,
+      req.params.id_proposition
     );
 
     return res.status(200).json(proposition);
@@ -182,7 +182,7 @@ export const postChoixFinal = async (req, res) => {
   try {
     const evenement = await definirChoixFinalService(
       req.params.id_evenement,
-      req.body.status_final,
+      req.body.status_final
     );
 
     return res.status(200).json(evenement);
