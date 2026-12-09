@@ -78,7 +78,7 @@ export function DetailEvenement() {
       <p>
         <strong>Catégorie :</strong> {evenement.categorie}
       </p>
-      // afficher le nom du groupe
+      {/* afficher le nom du groupe */}
       <p>
         <strong>Groupe :</strong> {evenement.groupe_titre}
       </p>

@@ -6,6 +6,7 @@ import { LayoutPrincipal } from './components/LayoutPrincipal.jsx';
 import { TableauDeBord } from './pages/tableau_de_bord/TableauDeBord.jsx';
 import { CreationEvenement } from './pages/evenements/CreationEvenement.jsx';
 import { DetailEvenement } from './pages/evenements/DetailEvenement.jsx';
+
 function App() {
   return (
     <Routes>

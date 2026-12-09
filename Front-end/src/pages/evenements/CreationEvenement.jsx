@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { appelerApi } from '../../api/client.js';
 
 function maintenantPourInput() {
@@ -161,6 +161,13 @@ export function CreationEvenement() {
               ))}
             </select>
           </div>
+
+          {groupes.length === 0 && !erreur && (
+            <p>
+              Tu dois faire partie d'un groupe pour créer un événement.{' '}
+              <Link to="/groupes">Créer ou rejoindre un groupe</Link>
+            </p>
+          )}
 
           <button type="submit" disabled={envoi || groupes.length === 0}>
             {envoi ? 'Création en cours...' : 'Créer l’événement'}
