@@ -149,6 +149,7 @@
   box-shadow: var(--shadow-sm);
 }
 
+
 .carte-item-haut {
   display: flex;
   justify-content: space-between;

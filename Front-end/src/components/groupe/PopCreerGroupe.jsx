@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import './PopCreerGroupe.css';
+import { appelerApi } from '../../api/client.js';
 
 const PopCreerGroupe = ({ fermer, apresCreation }) => {
   const [nomGroupe, setNomGroupe] = useState('');
   const [erreur, setErreur] = useState('');
+  const [envoiEnCours, setEnvoiEnCours] = useState(false);
 
   const creerGroupe = async (event) => {
     event.preventDefault();
+    if (envoiEnCours) return;
     setErreur('');
 
     if (nomGroupe.trim() === '') {
@@ -14,10 +17,11 @@ const PopCreerGroupe = ({ fermer, apresCreation }) => {
       return;
     }
 
+    setEnvoiEnCours(true);
+
     try {
-      const reponse = await fetch('/api/groupe', {
+      await appelerApi('/api/groupe', {
         method: 'POST',
-        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
         },
@@ -27,12 +31,6 @@ const PopCreerGroupe = ({ fermer, apresCreation }) => {
         }),
       });
 
-      const donnees = await reponse.json();
-
-      if (!reponse.ok) {
-        throw new Error(donnees.message || 'Impossible de créer le groupe.');
-      }
-
       if (apresCreation) {
         await apresCreation();
       }
@@ -40,6 +38,8 @@ const PopCreerGroupe = ({ fermer, apresCreation }) => {
       fermer();
     } catch (erreur) {
       setErreur(erreur.message);
+    } finally {
+      setEnvoiEnCours(false);
     }
   };
 
@@ -70,7 +70,9 @@ const PopCreerGroupe = ({ fermer, apresCreation }) => {
 
           {erreur && <p role="alert">{erreur}</p>}
 
-          <button type="submit">Créer le groupe</button>
+          <button type="submit" disabled={envoiEnCours}>
+            {envoiEnCours ? 'Création…' : 'Créer le groupe'}
+          </button>
         </form>
       </div>
     </div>

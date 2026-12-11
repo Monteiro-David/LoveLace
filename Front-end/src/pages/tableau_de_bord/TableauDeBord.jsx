@@ -1,20 +1,9 @@
 import { useEffect, useState, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth.js';
 import './TableauDeBord.css';
+import { appelerApi } from '../../api/client.js';
 
-async function appelerApi(url, options = {}) {
-  const res = await fetch(url, {
-    credentials: 'include',
-    headers: { 'Content-Type': 'application/json', ...options.headers },
-    ...options,
-  });
-  const donnees = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(donnees.message || "Erreur lors de l'appel au serveur");
-  }
-  return donnees;
-}
 
 function trierProchainsEvenements(listeEvenements) {
   const maintenant = new Date();
@@ -32,7 +21,7 @@ function trierProchainsEvenements(listeEvenements) {
 
 export function TableauDeBord({ onOuvrirCreationGroupe }) {
   const { utilisateur } = useAuth();
-  const navigate = useNavigate();
+
 
   const [groupes, setGroupes] = useState([]);
   const [evenements, setEvenements] = useState([]);
@@ -169,28 +158,19 @@ export function TableauDeBord({ onOuvrirCreationGroupe }) {
             ) : (
               <ul className="liste-cartes">
                 {groupes.map((groupe) => (
-                  <li
-                    key={groupe.id ?? groupe.groupe_id}
-                    className="carte-item"
-                    role="button"
-                    tabIndex={0}
-                    onClick={() =>
-                      navigate(`/groupe/${groupe.id ?? groupe.groupe_id}`)
-                    }
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        navigate(`/groupe/${groupe.id ?? groupe.groupe_id}`);
-                      }
-                    }}
-                  >
-                    <div className="carte-item-haut">
-                      <strong>{groupe.titre || groupe.nom}</strong>
-                      {groupe.role && (
-                        <span className="badge">{groupe.role}</span>
-                      )}
-                    </div>
-                    {groupe.description && <p>{groupe.description}</p>}
+                  <li key={groupe.id ?? groupe.groupe_id}>
+                    <Link
+                      to={`/groupe/${groupe.id ?? groupe.groupe_id}`}
+                      className="carte-item"
+                    >
+                      <div className="carte-item-haut">
+                        <strong>{groupe.titre || groupe.nom}</strong>
+                        {groupe.role && (
+                          <span className="badge">{groupe.role}</span>
+                        )}
+                      </div>
+                      {groupe.description && <p>{groupe.description}</p>}
+                    </Link>
                   </li>
                 ))}
               </ul>

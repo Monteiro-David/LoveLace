@@ -1,46 +1,78 @@
 import { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import './groupe_detail.css';
 import PopupMembres from '../../components/groupe/PopupMembres.jsx';
+import { appelerApi } from '../../api/client.js';
 
-const GroupeDetail = ({ nomGroupe }) => {
+
+const GroupeDetail = () => {
   const { id } = useParams();
 
   const [afficherPopup, setAfficherPopup] = useState(false);
   const [groupe, setGroupe] = useState(null);
   const [erreur, setErreur] = useState('');
+  const [chargement, setChargement] = useState(true);
 
   useEffect(() => {
+    let ignorer = false;
+
     const recupererGroupe = async () => {
+      setChargement(true);
+      setErreur('');
+
       try {
-        const reponse = await fetch(`/api/groupe/${id}`, {
-          credentials: 'include',
-        });
+        const donnees = await appelerApi(`/api/groupe/${id}`);
 
-        const donnees = await reponse.json();
-
-        if (!reponse.ok) {
-          throw new Error(donnees.message || 'Erreur de récupération');
+        if (!ignorer) {
+          setGroupe(donnees.data);
         }
 
-        setGroupe(donnees.data);
       } catch (error) {
-        setErreur(error.message);
+        if (!ignorer) {
+          setErreur(error.message);
+        }
+      } finally {
+        if (!ignorer) {
+          setChargement(false);
+        }
       }
     };
 
     recupererGroupe();
+
+    return () => {
+      ignorer = true;
+    };
   }, [id]);
+
+  if (chargement) {
+  return (
+    <main className="page-groupe-detail">
+      <p>Chargement du groupe...</p>
+    </main>
+  );
+}
+
+  if (erreur) {
+    return (
+      <main className="page-groupe-detail">
+        <p className="groupe-erreur" role="alert">
+          {erreur}
+        </p>
+        <Link to="/tableau-de-bord">Retour au tableau de bord</Link>
+      </main>
+    );
+  }
 
   return (
     <main className="page-groupe-detail">
-      {erreur && <p className="groupe-erreur">{erreur}</p>}
+
 
       <section className="groupe-resume">
         <div className="groupe-icone">👥</div>
 
         <div className="groupe-informations">
-          <h1>{groupe?.titre || nomGroupe || 'Mon groupe'}</h1>
+          <h1>{groupe?.titre || 'Mon groupe'}</h1>
           <p>Un espace pour partager des moments ensemble !</p>
 
           <span className="groupe-nombre-membres">
