@@ -1,6 +1,11 @@
 import * as groupeModel from "../models/groupeModels.js";
 
 export const ListeGroupeService = async (utilisateur_id) => {
+  if (!utilisateur_id) {
+    const error = new Error("L'identifiant de l'utilisateur est requis");
+    error.status = 400;
+    throw error;
+  }
   const listeGroupe = await groupeModel.ListeGroupeParId(utilisateur_id);
   return listeGroupe;
 };
@@ -71,12 +76,23 @@ export const ListeMembreService = async (groupe_id) => {
     error.status = 404;
     throw error;
   }
+  if (!membres.some((membre) => membre.role === "admin")) {
+    const error = new Error("Aucun administrateur trouvé pour ce groupe");
+    error.status = 404;
+    throw error;
+  }
   return membres;
 };
 
 export const InviteMembreService = async (groupe_id, utilisateur_id) => {
   if (!utilisateur_id) {
     const error = new Error("L'identifiant de l'utilisateur est requis");
+    error.status = 400;
+    throw error;
+  }
+
+  if (!groupe_id) {
+    const error = new Error("L'identifiant du groupe est requis");
     error.status = 400;
     throw error;
   }
@@ -125,6 +141,35 @@ export const ModifierRoleMembreService = async (
 };
 
 export const QuitterGroupeService = async (groupe_id, utilisateur_id) => {
+  if (!groupe_id) {
+    const error = new Error("L'identifiant du groupe est requis");
+    error.status = 400;
+    throw error;
+  }
+  if (!utilisateur_id) {
+    const error = new Error("L'identifiant de l'utilisateur est requis");
+    error.status = 400;
+    throw error;
+  }
+  const membre = await groupeModel.RoleMembreParId(groupe_id, utilisateur_id);
+  const cible = membre.find(
+    (m) => Number(m.utilisateur_id) === Number(utilisateur_id)
+  );
+  if (!cible) {
+    const error = new Error("Membre non trouvé dans le groupe");
+    error.status = 404;
+    throw error;
+  }
+  if (cible.role === "admin") {
+    const nbAdmin = membre.filter((m) => m.role === "admin").length;
+    if (nbAdmin <= 1) {
+      const error = new Error(
+        "Un administrateur ne peut pas quitter le groupe"
+      );
+      error.status = 403;
+      throw error;
+    }
+  }
   const supprime = await groupeModel.QuitterGroupeParId(
     groupe_id,
     utilisateur_id
