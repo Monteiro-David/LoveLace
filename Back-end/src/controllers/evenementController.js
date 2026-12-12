@@ -74,27 +74,23 @@ export const getEvenementParId = async (req, res) => {
 export const putEvenement = async (req, res) => {
   try {
     const idEvenement = req.params.id_evenement;
+    const idUtilisateur = req.utilisateur.id;
     const { date, lieu, status_final } = req.body;
 
     const evenement = await modifierEvenementService(
       idEvenement,
       date,
       lieu,
-      status_final
+      status_final,
+      idUtilisateur
     );
-
-    if (!evenement) {
-      return res.status(404).json({
-        message: "Événement introuvable",
-      });
-    }
 
     return res.status(200).json(evenement);
   } catch (error) {
     console.error("Erreur lors de la modification de l'événement :", error);
 
-    return res.status(500).json({
-      message: "Erreur lors de la modification de l'événement",
+    return res.status(error.status || 500).json({
+      message: error.message,
     });
   }
 };
@@ -102,14 +98,12 @@ export const putEvenement = async (req, res) => {
 export const deleteEvenement = async (req, res) => {
   try {
     const idEvenement = req.params.id_evenement;
+    const idUtilisateur = req.utilisateur.id;
 
-    const evenement = await supprimerEvenementService(idEvenement);
-
-    if (!evenement) {
-      return res.status(404).json({
-        message: "Événement introuvable",
-      });
-    }
+    const evenement = await supprimerEvenementService(
+      idEvenement,
+      idUtilisateur
+    );
 
     return res.status(200).json({
       message: "Événement supprimé avec succès",
@@ -118,8 +112,8 @@ export const deleteEvenement = async (req, res) => {
   } catch (error) {
     console.error("Erreur lors de la suppression de l'événement :", error);
 
-    return res.status(500).json({
-      message: "Erreur lors de la suppression de l'événement",
+    return res.status(error.status || 500).json({
+      message: error.message,
     });
   }
 };

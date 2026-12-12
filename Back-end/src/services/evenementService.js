@@ -64,49 +64,82 @@ export const modifierEvenementService = async (
   idEvenement,
   date,
   lieu,
-  status_final
+  status_final,
+  utilisateurId
 ) => {
-  if (!idEvenement) {
-    throw new ErreurHttp(400, "L'ID de l'événement est requis");
+  if (!idEvenement || !utilisateurId) {
+    throw new ErreurHttp(
+      400,
+      "L'ID de l'événement et de l'utilisateur sont requis"
+    );
   }
 
   const evenementExistant = await evenementModel.getEvenementParId(idEvenement);
+
   if (!evenementExistant) {
     throw new ErreurHttp(404, "Événement non trouvé");
   }
+
+  if (Number(evenementExistant.utilisateur_id) !== Number(utilisateurId)) {
+    throw new ErreurHttp(
+      403,
+      "Vous n'êtes pas autorisé à modifier cet événement"
+    );
+  }
+
   const dateAUtiliser =
     date !== undefined && date !== null && date !== ""
       ? date
       : evenementExistant.date;
+
   const lieuAUtiliser =
     lieu !== undefined && lieu !== null && lieu !== ""
       ? lieu
       : evenementExistant.lieu;
+
   const statutAUtiliser =
     status_final !== undefined && status_final !== null && status_final !== ""
       ? status_final
       : evenementExistant.status_final;
+
   if (new Date(dateAUtiliser) < new Date()) {
     throw new ErreurHttp(
       400,
       "La date de l'événement ne peut pas être dans le passé"
     );
   }
-  const evenementModifier = await evenementModel.modifierEvenement(
+
+  return await evenementModel.modifierEvenement(
     idEvenement,
     dateAUtiliser,
     lieuAUtiliser,
-    statutAUtiliser
+    statutAUtiliser,
+    utilisateurId
   );
-  return evenementModifier;
 };
 
-export const supprimerEvenementService = async (idEvenement) => {
-  if (!idEvenement) {
-    throw new ErreurHttp(400, "L'ID de l'événement est requis");
+export const supprimerEvenementService = async (idEvenement, utilisateurId) => {
+  if (!idEvenement || !utilisateurId) {
+    throw new ErreurHttp(
+      400,
+      "L'ID de l'événement et de l'utilisateur sont requis"
+    );
   }
-  const evenement = await evenementModel.supprimerEvenement(idEvenement);
-  return evenement;
+
+  const evenementExistant = await evenementModel.getEvenementParId(idEvenement);
+
+  if (!evenementExistant) {
+    throw new ErreurHttp(404, "Événement non trouvé");
+  }
+
+  if (Number(evenementExistant.utilisateur_id) !== Number(utilisateurId)) {
+    throw new ErreurHttp(
+      403,
+      "Vous n'êtes pas autorisé à supprimer cet événement"
+    );
+  }
+
+  return await evenementModel.supprimerEvenement(idEvenement, utilisateurId);
 };
 
 export const listerPropositionsParEvenementService = async (idEvenement) => {
