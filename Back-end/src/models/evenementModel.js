@@ -62,6 +62,7 @@ export const creerEvenement = async (
   return result.rows[0];
 };
 
+// récupérer le nom du groupe associé à l'événement
 export const getEvenementParId = async (idEvenement) => {
   const query = `
         SELECT
@@ -73,8 +74,10 @@ export const getEvenementParId = async (idEvenement) => {
             e.categorie,
             e.status_final,
             e.utilisateur_id,
-            e.groupe_id
+            e.groupe_id,
+            g.titre AS groupe_titre
         FROM evenement e
+        JOIN groupe g ON g.id = e.groupe_id
         WHERE e.id = $1
     `;
 
@@ -88,7 +91,8 @@ export const modifierEvenement = async (
   idEvenement,
   date,
   lieu,
-  status_final
+  status_final,
+  utilisateurId
 ) => {
   const query = `
         UPDATE evenement
@@ -96,25 +100,27 @@ export const modifierEvenement = async (
             lieu = $2,
             status_final = $3
         WHERE id = $4
+        AND utilisateur_id = $5
         RETURNING id, titre, date, lieu, description,
                   categorie, status_final, utilisateur_id, groupe_id
     `;
 
-  const values = [date, lieu, status_final, idEvenement];
+  const values = [date, lieu, status_final, idEvenement, utilisateurId];
 
   const result = await pool.query(query, values);
 
   return result.rows[0];
 };
 
-export const supprimerEvenement = async (idEvenement) => {
+export const supprimerEvenement = async (idEvenement, utilisateurId) => {
   const query = `
         DELETE FROM evenement
         WHERE id = $1
+        AND utilisateur_id = $2
         RETURNING id
     `;
 
-  const values = [idEvenement];
+  const values = [idEvenement, utilisateurId];
   const result = await pool.query(query, values);
 
   return result.rows[0];

@@ -95,13 +95,13 @@ describe("Contrôleurs des événements (100% Jest)", () => {
     await evenementController.postEvenement(req, res);
 
     expect(mockCreerEvenementService).toHaveBeenCalledWith(
-      "Soirée cinéma", // titre
-      "2026-12-15", // date
-      "Paris", // lieu
-      "Une soirée entre amis", // description
-      "Loisirs", // categorie
-      1, // utilisateur_id
-      1 // groupe_id
+      "Soirée cinéma",
+      "2026-12-15",
+      "Paris",
+      "Une soirée entre amis",
+      "Loisirs",
+      1,
+      1
     );
 
     expect(res.status).toHaveBeenCalledWith(201);
@@ -132,6 +132,7 @@ describe("Contrôleurs des événements (100% Jest)", () => {
   // TEST 4 : Modifier un événement
   test("putEvenement retourne 200 après modification", async () => {
     const req = {
+      utilisateur: { id: 1 },
       params: { id_evenement: "1" },
       body: {
         date: "2026-12-20",
@@ -141,6 +142,7 @@ describe("Contrôleurs des événements (100% Jest)", () => {
     };
 
     const res = creerRes();
+    const next = jest.fn();
 
     const evenementModifie = {
       id: 1,
@@ -152,22 +154,28 @@ describe("Contrôleurs des événements (100% Jest)", () => {
 
     mockModifierEvenementService.mockResolvedValue(evenementModifie);
 
-    await evenementController.putEvenement(req, res);
+    await evenementController.putEvenement(req, res, next);
 
     expect(mockModifierEvenementService).toHaveBeenCalledWith(
       "1",
       "2026-12-20",
       "Lyon",
-      "validé"
+      "validé",
+      1
     );
 
+    expect(next).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.json).toHaveBeenCalledWith(evenementModifie);
   });
 
   // TEST 5 : Supprimer un événement
   test("deleteEvenement retourne 200 après suppression", async () => {
-    const req = { params: { id_evenement: "1" } };
+    const req = {
+      utilisateur: { id: 1 },
+      params: { id_evenement: "1" },
+    };
+
     const res = creerRes();
 
     const evenementSupprime = { id: 1 };
@@ -176,7 +184,7 @@ describe("Contrôleurs des événements (100% Jest)", () => {
 
     await evenementController.deleteEvenement(req, res);
 
-    expect(mockSupprimerEvenementService).toHaveBeenCalledWith("1");
+    expect(mockSupprimerEvenementService).toHaveBeenCalledWith("1", 1);
     expect(res.status).toHaveBeenCalledWith(200);
 
     expect(res.json).toHaveBeenCalledWith({
