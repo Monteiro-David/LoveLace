@@ -7,6 +7,8 @@ import { LayoutPrincipal } from './components/LayoutPrincipal.jsx';
 import { TableauDeBord } from './pages/tableau_de_bord/TableauDeBord.jsx';
 import GroupeDetail from './pages/groupe_detail/groupe_detail.jsx';
 import PopCreerGroupe from './components/groupe/PopCreerGroupe.jsx';
+import { CreationEvenement } from './pages/evenements/CreationEvenement.jsx';
+import { DetailEvenement } from './pages/evenements/DetailEvenement.jsx';
 
 function App() {
   const [afficherPopup, setAfficherPopup] = useState(false);
@@ -51,6 +53,28 @@ function App() {
           <RouteProteger>
             <LayoutPrincipal>
               <GroupeDetail />
+            </LayoutPrincipal>
+          </RouteProteger>
+        }
+      />
+
+      <Route
+        path="/evenements/nouveau"
+        element={
+          <RouteProteger>
+            <LayoutPrincipal>
+              <CreationEvenement />
+            </LayoutPrincipal>
+          </RouteProteger>
+        }
+      />
+
+      <Route
+        path="/evenements/:id"
+        element={
+          <RouteProteger>
+            <LayoutPrincipal>
+              <DetailEvenement />
             </LayoutPrincipal>
           </RouteProteger>
         }
