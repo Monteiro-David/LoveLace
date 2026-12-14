@@ -4,7 +4,6 @@ import './groupe_detail.css';
 import PopupMembres from '../../components/groupe/PopupMembres.jsx';
 import { appelerApi } from '../../api/client.js';
 
-
 const GroupeDetail = () => {
   const { id } = useParams();
 
@@ -26,7 +25,6 @@ const GroupeDetail = () => {
         if (!ignorer) {
           setGroupe(donnees.data);
         }
-
       } catch (error) {
         if (!ignorer) {
           setErreur(error.message);
@@ -46,12 +44,12 @@ const GroupeDetail = () => {
   }, [id]);
 
   if (chargement) {
-  return (
-    <main className="page-groupe-detail">
-      <p>Chargement du groupe...</p>
-    </main>
-  );
-}
+    return (
+      <main className="page-groupe-detail">
+        <p>Chargement du groupe...</p>
+      </main>
+    );
+  }
 
   if (erreur) {
     return (
@@ -66,8 +64,6 @@ const GroupeDetail = () => {
 
   return (
     <main className="page-groupe-detail">
-
-
       <section className="groupe-resume">
         <div className="groupe-icone">👥</div>
 

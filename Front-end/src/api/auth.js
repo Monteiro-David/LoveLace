@@ -18,7 +18,6 @@ export const connecter = (identifiants) =>
     body: JSON.stringify(identifiants),
   });
 
-export const deconnecter = () =>
-  appeler('/deconnexion', { method: 'POST' });
+export const deconnecter = () => appeler('/deconnexion', { method: 'POST' });
 
 export const recupererMoi = () => appeler('/moi');

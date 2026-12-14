@@ -4,7 +4,6 @@ import { useAuth } from '../../context/useAuth.js';
 import './TableauDeBord.css';
 import { appelerApi } from '../../api/client.js';
 
-
 function trierProchainsEvenements(listeEvenements) {
   const maintenant = new Date();
   return [...listeEvenements]
@@ -21,7 +20,6 @@ function trierProchainsEvenements(listeEvenements) {
 
 export function TableauDeBord({ onOuvrirCreationGroupe }) {
   const { utilisateur } = useAuth();
-
 
   const [groupes, setGroupes] = useState([]);
   const [evenements, setEvenements] = useState([]);
