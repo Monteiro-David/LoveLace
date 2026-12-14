@@ -1,10 +1,10 @@
 export async function appelerApi(chemin, options = {}) {
-  const estFomData = option.body instanceof FormData;
+  const estFormData = options.body instanceof FormData;
 
-  const header =  {
-      ...(estFormaData ? {} : { 'Content-Type': 'application/json'}),
-      ...options.headers,
-    };
+  const headers = {
+    ...(estFormData ? {} : { 'Content-Type': 'application/json' }),
+    ...options.headers,
+  };
 
   const reponse = await fetch(chemin, {
     credentials: 'include',
@@ -23,7 +23,7 @@ export async function appelerApi(chemin, options = {}) {
     erreur.status = reponse.status;
     erreur.erreurs = donnees.erreurs ?? {};
     throw erreur;
-
+  }
 
   return donnees;
 }
