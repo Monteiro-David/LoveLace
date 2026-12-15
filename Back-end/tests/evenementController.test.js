@@ -177,14 +177,16 @@ describe("Contrôleurs des événements (100% Jest)", () => {
     };
 
     const res = creerRes();
+    const next = jest.fn();
 
     const evenementSupprime = { id: 1 };
 
     mockSupprimerEvenementService.mockResolvedValue(evenementSupprime);
 
-    await evenementController.deleteEvenement(req, res);
+    await evenementController.deleteEvenement(req, res, next);
 
     expect(mockSupprimerEvenementService).toHaveBeenCalledWith("1", 1);
+    expect(next).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(200);
 
     expect(res.json).toHaveBeenCalledWith({

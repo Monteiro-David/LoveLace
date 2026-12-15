@@ -91,7 +91,7 @@ export const putEvenement = async (req, res, next) => {
   }
 };
 
-export const deleteEvenement = async (req, res) => {
+export const deleteEvenement = async (req, res, next) => {
   try {
     const idEvenement = req.params.id_evenement;
     const idUtilisateur = req.utilisateur.id;
@@ -106,11 +106,7 @@ export const deleteEvenement = async (req, res) => {
       id: evenement.id,
     });
   } catch (error) {
-    console.error("Erreur lors de la suppression de l'événement :", error);
-
-    return res.status(error.status || 500).json({
-      message: error.message,
-    });
+    next(error);
   }
 };
 
