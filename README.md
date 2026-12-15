@@ -133,10 +133,10 @@ fourni.
 Depuis la racine du projet, exécuter :
 
 ```bash
-cp Back-end/.env.example Back-end/.env
+cp /.env.example /.env
 ```
 
-Ouvrir ensuite `Back-end/.env` et remplacer les valeurs d'exemple par
+Ouvrir ensuite `/.env` et remplacer les valeurs d'exemple par
 les valeurs de votre environnement :
 
 ```env
@@ -230,7 +230,7 @@ backend, mais ne fournit pas à lui seul les valeurs utilisées pour
 l'interpolation du fichier Compose.
 
 C'est pourquoi le lancement du projet doit préciser le fichier
-d'environnement avec `--env-file Back-end/.env` (voir la commande de
+d'environnement avec `--env-file ./.env` (voir la commande de
 lancement ci-dessous).
 
 Dans Docker Compose, `DB_HOST=database` permet au backend de joindre
@@ -266,6 +266,8 @@ Service Port du service Port publié sur la machine
 Frontend Vite `5173` `5173`
 Backend Express `3000` (`PORT=3000`) `3000`
 PostgreSQL `5432` `5432`
+Grafana `3001` `3000`
+Prometheus `9090` `9090`
 
 Si un port est modifié dans `.env` ou dans `docker-compose.yml`, les
 configurations qui en dépendent doivent être mises à jour ensemble. En
@@ -283,40 +285,17 @@ Service Adresse
 Frontend http://localhost:5173
 Backend http://localhost:3000
 PostgreSQL `localhost:5432`
+Grafana http://localhost:3001/
 
 ### Initialiser la base de données
 
-L'initialisation de la base de données est effectuée manuellement.
+L'initialisation de la base de données est effectuée automatiquement une fois l'image et les conteneur PostgreSQL démarré
 
-Une fois le conteneur PostgreSQL démarré, exécuter la migration :
-
-```bash
-docker exec -i Lovelace_db psql -U <DB_USER> -d <DB_NAME> < Back-end/database/migration/migration_up.sql
-```
 
 Remplacer `<DB_USER>` et `<DB_NAME>` par les valeurs renseignées dans
-`Back-end/.env`.
+`/.env`.
 
-Exécuter ensuite les scripts de seed :
 
-```bash
-docker exec -i Lovelace_db psql -U <DB_USER> -d <DB_NAME> < Back-end/database/seeds/seed.sql
-```
-
-Si le projet utilise également le jeu de données complémentaire :
-
-```bash
-docker exec -i Lovelace_db psql -U <DB_USER> -d <DB_NAME> < Back-end/database/seeds/seed_2026_11.sql
-```
-
-Ces scripts permettent de créer la structure de la base de données et
-d'insérer les données nécessaires au fonctionnement de l'application.
-
-**Attention :** les migrations et les seeds doivent être exécutés dans
-le bon ordre. Le script `seed.sql` commence par vider plusieurs tables
-(`TRUNCATE ... RESTART IDENTITY CASCADE`) : son exécution réinitialise
-donc les données concernées. Ne pas l'exécuter sur une base contenant
-des données à conserver.
 
 ### Vérifier les conteneurs
 
@@ -338,6 +317,7 @@ Consulter les logs d'un service particulier :
 docker compose logs -f backend
 docker compose logs -f frontend
 docker compose logs -f database
+
 ```
 
 ### Arrêter le projet
@@ -402,15 +382,22 @@ Les dépendances sont gérées séparément pour le frontend et le backend.
 
 Les principales dépendances sont :
 
-- `express` : création de l'API.
-- `pg` : connexion à PostgreSQL.
 - `bcryptjs` : hachage et vérification des mots de passe.
-- `jsonwebtoken` : gestion des jetons JWT.
 - `cookie-parser` : lecture des cookies.
 - `cors` : gestion des requêtes cross-origin.
 - `dotenv` : chargement des variables d'environnement.
-- `nodemon` : redémarrage automatique du serveur en développement.
+- `express` : création de l'API.
+- `helmet` : ajooute automatiquement plusienrs en-têtes HTTP de sécurité.
+- `jsonwebtoken` : gestion des jetons JWT.
+- `pg` : connexion à PostgreSQL.
+- `prom-client` : permet de collecter des métriques.
+- `@eslint/js` : l'ensemble de règles recommandé de base maintenu par l'équipe ESLint pour le JavaScript standard.
+- `eslint` : Il parcourt ton code JavaScript pour repérer des bugs potentiels, des variables inutilisées, de mauvaises pratiques ou des non-conformités aux règles choisies.
+- `eslint-config-prettier` : Prettier gère la mise en forme, ESLint gère la qualité/les erreurs de code, et eslint-config-prettier empêche les deux outils de se contredire.
+- `globals` : un dictionnaire de variables globales prédéfinies selon l'environnement d'exécution
 - `jest` : bibliothèque installée pour les tests backend.
+- `nodemon` : redémarrage automatique du serveur en développement.
+- `prettier` : : un formateur de code opinionné. Contrairement à ESLint qui cherche des problèmes de logique/qualité, Prettier réécrit ou vérifie la mise en forme
 
 ### Frontend
 
@@ -427,9 +414,11 @@ Les principales dépendances sont :
 LoveLace/
 │
 ├── .github/
-│   └── workflows/
-│       ├── ci.yaml
-│       └── security.yaml
+│   ├── workflows/
+|   |   ├── audit-fix.yaml
+│   │   ├── ci.yaml
+│   │   └── security.yaml
+│   └── dependabot.yaml
 │
 ├── Back-end/
 │   ├── database/
@@ -448,11 +437,13 @@ LoveLace/
 │   │   ├── Routes/
 │   │   ├── services/
 │   │   ├── errors/
+|   |   ├── erreurs.js
 │   │   ├── index.js
 │   │   └── server.js
 │   │
 │   ├── tests/
-│   ├── .env.example
+│   ├── .prettierrc
+│   ├── estint.config.js
 │   ├── Dockerfile
 │   └── package.json
 │
@@ -464,11 +455,16 @@ LoveLace/
 │   │   ├── context/
 │   │   └── pages/
 │   │
+│   ├── .prettierrc
+│   ├── estint.config.js
 │   ├── Dockerfile
 │   ├── package.json
 │   └── vite.config.js
 │
+├── .env.example
+├── config.alloy
 ├── docker-compose.yml
+├── prometheus.yml
 └── README.md
 ```
 
@@ -581,14 +577,14 @@ Vérifier les éléments suivants :
 - `DB_HOST` correspond au nom du service Docker, soit `database`,
   lorsque le backend tourne dans Docker.
 - Les variables d'environnement sont correctement renseignées.
-- Le fichier `Back-end/.env` est bien utilisé au lancement de Docker
+- Le fichier `Back-end/` est bien utilisé au lancement de Docker
   Compose avec `--env-file`.
 
 ### Le frontend ne communique pas avec le backend
 
 Vérifier que les trois conteneurs sont actifs :
 
-```bash
+```bash.env
 docker compose ps
 ```
 

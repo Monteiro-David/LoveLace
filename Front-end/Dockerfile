@@ -5,8 +5,10 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 
-COPY . .
+COPY --chown=node:node . .
 RUN npm run build
+
+USER node
 
 EXPOSE 5173
 
