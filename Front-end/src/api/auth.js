@@ -1,11 +1,18 @@
-const ROOT_URL = import.meta.env.VITE_API_URL ?? '';
+const ROOT_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '');
 
 async function appeler(chemin, option = {}) {
   const res = await fetch(`${ROOT_URL}/api/auth${chemin}`, {
-    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(option.headers ?? {}),
+    },
     ...option,
   });
+
+  return res;
 }
+
 export const inscrire = (infos) =>
   appeler('/inscription', {
     method: 'POST',
