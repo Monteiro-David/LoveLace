@@ -11,7 +11,7 @@ export async function appelerApi(chemin, options = {}) {
     ...options,
     headers,
   });
-  
+
   if (reponse.status === 204) return null;
 
   const donnees = await reponse.json().catch(() => ({}));
