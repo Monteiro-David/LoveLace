@@ -2,8 +2,7 @@ import app from "./index.js";
 import "dotenv/config";
 
 const hasDatabaseUrl = Boolean(process.env.DATABASE_URL?.trim());
-console.log("hasDatabaseUrl:", hasDatabaseUrl);
-console.log(DB)
+
 const required = hasDatabaseUrl
   ? ["DATABASE_URL", "JWT_SECRET"]
   : ["DB_HOST", "DB_PORT", "DB_USER", "DB_PASSWORD", "DB_NAME", "JWT_SECRET"];
