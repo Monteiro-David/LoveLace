@@ -1,19 +1,8 @@
 import { useEffect, useState, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth.js';
 import './TableauDeBord.css';
-
-async function appelerApi(url, options = {}) {
-  const res = await fetch(url, {
-    credentials: 'include',
-    headers: { 'Content-Type': 'application/json', ...options.headers },
-    ...options,
-  });
-  const donnees = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(donnees.message || "Erreur lors de l'appel au serveur");
-  }
-  return donnees;
-}
+import { appelerApi } from '../../api/client.js';
 
 function trierProchainsEvenements(listeEvenements) {
   const maintenant = new Date();
@@ -167,17 +156,19 @@ export function TableauDeBord({ onOuvrirCreationGroupe }) {
             ) : (
               <ul className="liste-cartes">
                 {groupes.map((groupe) => (
-                  <li
-                    key={groupe.id ?? groupe.groupe_id}
-                    className="carte-item"
-                  >
-                    <div className="carte-item-haut">
-                      <strong>{groupe.titre || groupe.nom}</strong>
-                      {groupe.role && (
-                        <span className="badge">{groupe.role}</span>
-                      )}
-                    </div>
-                    {groupe.description && <p>{groupe.description}</p>}
+                  <li key={groupe.id ?? groupe.groupe_id}>
+                    <Link
+                      to={`/groupe/${groupe.id ?? groupe.groupe_id}`}
+                      className="carte-item"
+                    >
+                      <div className="carte-item-haut">
+                        <strong>{groupe.titre || groupe.nom}</strong>
+                        {groupe.role && (
+                          <span className="badge">{groupe.role}</span>
+                        )}
+                      </div>
+                      {groupe.description && <p>{groupe.description}</p>}
+                    </Link>
                   </li>
                 ))}
               </ul>

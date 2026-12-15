@@ -1,0 +1,277 @@
+/* ==========================================
+   STRUCTURE GLOBALE DE LA PAGE
+========================================== */
+
+body:has(.page-groupe-detail) {
+  display: block;
+  min-height: 100vh;
+}
+
+body:has(.page-groupe-detail) #root {
+  display: block;
+  min-height: 100vh;
+}
+
+body:has(.page-groupe-detail) .app-layout {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+}
+
+body:has(.page-groupe-detail) .app-contenu {
+  width: calc(100% - 240px);
+  margin-left: 240px;
+  padding-top: 70px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   PAGE PRINCIPALE
+========================================== */
+
+main.page-groupe-detail {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 70px);
+  margin: 0;
+  padding: 35px 40px;
+  background-color: var(--bg-main);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* ==========================================
+   PRESENTATION DU GROUPE
+========================================== */
+
+.groupe-resume {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  padding: 30px;
+  margin-bottom: 30px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.groupe-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 115px;
+  height: 115px;
+  flex-shrink: 0;
+  background-color: #fef3c7;
+  border-radius: 50%;
+  font-size: 3rem;
+}
+
+.groupe-informations {
+  flex: 1;
+  min-width: 200px;
+}
+
+.groupe-informations h1 {
+  margin: 0 0 10px;
+  color: var(--primary);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.groupe-informations > p {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.groupe-nombre-membres {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ==========================================
+   BOUTONS
+========================================== */
+
+.groupe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page-groupe-detail button.bouton-evenement,
+.page-groupe-detail button.bouton-invitation,
+.page-groupe-detail button.bouton-membres {
+  padding: 11px 16px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.page-groupe-detail button.bouton-evenement,
+.page-groupe-detail button.bouton-membres {
+  background-color: var(--primary-accent);
+  color: white;
+}
+
+.page-groupe-detail button.bouton-evenement:hover,
+.page-groupe-detail button.bouton-membres:hover {
+  background-color: var(--primary-accent-hover);
+}
+
+.page-groupe-detail button.bouton-invitation {
+  background-color: var(--primary);
+  color: white;
+}
+
+.page-groupe-detail button.bouton-invitation:hover {
+  background-color: #30394d;
+}
+
+/* ==========================================
+   CARTES ET GRILLE
+========================================== */
+
+.groupe-contenu {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.groupe-carte {
+  padding: 24px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  box-sizing: border-box;
+}
+
+.groupe-carte-entete {
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.groupe-carte-entete h2 {
+  color: var(--primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.evenements-liste {
+  min-height: 150px;
+}
+
+.evenements-vides {
+  padding: 25px 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* ==========================================
+   MEMBRES
+========================================== */
+
+.membres-apercu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0 25px;
+  text-align: center;
+}
+
+.membres-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 85px;
+  height: 85px;
+  background-color: #fef3c7;
+  border-radius: 50%;
+  font-size: 2.5rem;
+}
+
+.membres-apercu p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.page-groupe-detail button.bouton-membres {
+  width: 100%;
+}
+
+/* ==========================================
+   MESSAGES D'ERREUR
+========================================== */
+
+.groupe-erreur {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  color: #dc2626;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+  body:has(.page-groupe-detail) .app-contenu {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  main.page-groupe-detail {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 850px) {
+  .groupe-contenu {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .groupe-resume {
+    padding: 20px;
+  }
+
+  .groupe-icone {
+    width: 80px;
+    height: 80px;
+    font-size: 2.2rem;
+  }
+
+  .groupe-informations h1 {
+    font-size: 1.5rem;
+  }
+
+  .groupe-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .groupe-actions button {
+    width: 100%;
+  }
+}

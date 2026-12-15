@@ -24,7 +24,10 @@ export function NavigationEtPanneauLateral() {
               <Link to="/groupes">Mes Groupes</Link>
             </li>
             <li>
-              <Link to="/evenement">Mes Événements</Link>
+              <Link to="/evenements">Mes Événements</Link>
+            </li>
+            <li>
+              <Link to="/evenements/nouveau">Créer un événement</Link>
             </li>
           </ul>
         </nav>

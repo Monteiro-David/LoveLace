@@ -46,7 +46,7 @@ export const repondreInvitation = async (
     UPDATE invitation
     SET statut = $1
     WHERE id = $2
-    AND utilisateur_id = 3
+    AND utilisateur_id = $3
     RETURNING id, statut, type, evenement_id, utilisateur_id
     `;
 
