@@ -10,8 +10,6 @@ export function auth(req, res, next) {
     const contenu = jwt.verify(token, process.env.JWT_SECRET);
     req.utilisateur = {
       id: contenu.id,
-      pseudo: contenu.pseudo,
-      email: contenu.email,
     };
     next();
   } catch {

@@ -92,15 +92,9 @@ export const connexionControle = async (req, res) => {
       mot_de_passe,
     });
 
-    const token = jwt.sign(
-      {
-        id: utilisateur.id,
-        pseudo: utilisateur.pseudo,
-        email: utilisateur.email,
-      },
-      process.env.JWT_SECRET,
-      { expiresIn: "7d" }
-    );
+    const token = jwt.sign({ id: utilisateur.id }, process.env.JWT_SECRET, {
+      expiresIn: "1d",
+    });
 
     res.cookie("token", token, {
       ...optionsCookie,
