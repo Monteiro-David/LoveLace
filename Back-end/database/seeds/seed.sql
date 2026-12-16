@@ -1,8 +1,8 @@
 TRUNCATE TABLE notification, proposition_vote, tache, invitation, utilisateur_groupe, evenement, groupe, utilisateur RESTART IDENTITY CASCADE;
 
 INSERT INTO utilisateur (id, nom, prenom, email, pseudo, image_profil, mot_de_passe, date_creation) VALUES
-(1, 'Doe', 'John', 'john.doe@example.com', 'johndoe', NULL, 'password123', CURRENT_TIMESTAMP),
-(2, 'Smith', 'Jane', 'jane.smith@example.com', 'janesmith', NULL, 'password456', CURRENT_TIMESTAMP);
+(1, 'Doe', 'John', 'john.doe@example.com', 'johndoe', NULL, '$2b$10$tLjQqQ6e2WbFyaGAA8Il4eAibeGRpbUsx9bh6gwLe8e/Apg1nPk.6', CURRENT_TIMESTAMP),
+(2, 'Smith', 'Jane', 'jane.smith@example.com', 'janesmith', NULL, '$2b$10$kZLn0rK1zDoBCYry3QBjQuvU0Q2F48OwHB3DecWUGcM56KRNgT5rG', CURRENT_TIMESTAMP);
 
 INSERT INTO groupe (id, titre, description, date_creation) VALUES
 (1, 'Groupe A', 'Description du Groupe A', CURRENT_TIMESTAMP),

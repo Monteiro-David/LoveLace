@@ -19,7 +19,7 @@ services:
       dockerfile: Dockerfile
     container_name: Lovelace_backend
     env_file:
-      - ./.env
+      - ./Back-end/.env
     ports:
       - "127.0.0.1:3000:3000"
     read_only: true
@@ -42,8 +42,8 @@ services:
       context: ./Front-end
       dockerfile: Dockerfile
     container_name: Lovelace_frontend
-    environment:
-      - VITE_API_TARGET=http://backend:3000
+    env_file:
+      - ./Front-end/.env
     ports:
       - "127.0.0.1:5173:5173"
     read_only: true

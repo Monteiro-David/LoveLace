@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   audit-et-fix:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'failure' }} 
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event.workflow_run.conclusion == 'failure' }} 
     runs-on: ubuntu-latest
     steps:
       - name: Check du dépôt
@@ -29,18 +29,18 @@ jobs:
         working-directory: Back-end
         run: |
           npm ci
-          npm audit fix --audit-level=moderate || true
+          npm audit fix --audit-level=high
 
       - name: Vérifier la cohérence et corriger les vulnérabilités Front-end
         working-directory: Front-end
         run: |
           npm ci
-          npm audit fix --audit-level=moderate || true
+          npm audit fix --audit-level=high
 
       - name: Créer une Pull Request si des fichiers ont été mis à jour
         uses: peter-evans/create-pull-request@v8
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.GH_PAT }}
           commit-message: "fix: met a jour les dependances vulnerables"
           title: "fix(dependances): correction automatique des vulnérabilités npm"
           body: |
