@@ -1,17 +1,28 @@
-export async function appelerApi(url, options = {}) {
-  const reponse = await fetch(url, {
+export async function appelerApi(chemin, options = {}) {
+  const estFormData = options.body instanceof FormData;
+
+  const headers = {
+    ...(estFormData ? {} : { 'Content-Type': 'application/json' }),
+    ...options.headers,
+  };
+
+  const reponse = await fetch(chemin, {
     credentials: 'include',
     ...options,
-    headers: {
-      'content-type': 'application/json',
-      ...options.headers,
-    },
+    headers,
   });
+
+  if (reponse.status === 204) return null;
 
   const donnees = await reponse.json().catch(() => ({}));
 
   if (!reponse.ok) {
-    throw new Error(donnees.message || "Erreur lors de l'appel au serveur");
+    const erreur = new Error(
+      donnees.message ?? "Erreur lors de l'appel au serveur"
+    );
+    erreur.status = reponse.status;
+    erreur.erreurs = donnees.erreurs ?? {};
+    throw erreur;
   }
 
   return donnees;

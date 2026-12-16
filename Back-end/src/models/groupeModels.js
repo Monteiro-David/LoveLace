@@ -1,20 +1,19 @@
 import { pool } from "../config/db.js";
 
 export const ListeGroupeParId = async (utilisateur_id) => {
-  let query = `SELECT * from groupe`;
-  let values = [];
-
-  if (utilisateur_id) {
-    query = `SELECT g.* 
-      FROM groupe g 
-      JOIN utilisateur_groupe ug ON g.id = ug.groupe_id 
-      WHERE ug.utilisateur_id = $1
-      ORDER BY g.date_creation DESC
-      `;
-    values = [utilisateur_id];
-  } else {
-    query += ` ORDER BY date_creation DESC`;
+  if (!utilisateur_id) {
+    const error = new Error("L'identifiant de l'utilisateur est requis");
+    error.status = 400;
+    throw error;
   }
+  const query = `
+      SELECT g.id, g.titre, g.description, g.date_creation, ug.role
+      FROM groupe g
+      JOIN utilisateur_groupe ug ON g.id = ug.groupe_id
+      WHERE ug.utilisateur_id = $1
+      ORDER BY g.id DESC
+      `;
+  const values = [utilisateur_id];
   const result = await pool.query(query, values);
   return result.rows;
 };
@@ -39,9 +38,20 @@ export const CreerGroupeParId = async (titre, description, utilisateur_id) => {
 };
 
 export const DetailGroupeParId = async (groupe_id) => {
-  const query = `SELECT * FROM groupe WHERE id = $1`;
+  const query = `
+    SELECT 
+      g.*,
+      COUNT(ug.utilisateur_id)::int AS nombre_membres
+    FROM groupe g
+    LEFT JOIN utilisateur_groupe ug 
+      ON g.id = ug.groupe_id
+    WHERE g.id = $1
+    GROUP BY g.id
+  `;
+
   const values = [groupe_id];
   const result = await pool.query(query, values);
+
   return result.rows[0];
 };
 
