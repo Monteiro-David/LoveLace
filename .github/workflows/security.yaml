@@ -57,7 +57,7 @@ jobs:
           severity: "HIGH,CRITICAL"
           ignore-unfixed: true
           exit-code: "1"
-docker-image-scan:
+  docker-image-scan:
     name: "scan image docker (${{ matrix.name }})"
     runs-on: ubuntu-latest
     strategy:
