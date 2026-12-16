@@ -13,7 +13,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "eslint-config-prettier": "^10.1.9",
+    "eslint-config-prettier": "^10.2.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.7"
