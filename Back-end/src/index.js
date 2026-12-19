@@ -43,8 +43,4 @@ app.get("/", (req, res) => {
 
 app.use(gestionErreurs);
 
-app.listen(config.port, () => {
-  console.log(`Serveur démarré sur le port ${config.port}`);
-});
-
 export default app;
