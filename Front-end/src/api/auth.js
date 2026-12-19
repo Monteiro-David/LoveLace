@@ -1,30 +1,18 @@
-const ROOT_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '');
-
-async function appeler(chemin, option = {}) {
-  const res = await fetch(`${ROOT_URL}/api/auth${chemin}`, {
-    credentials: 'include',
-    headers: {
-      'Content-Type': 'application/json',
-      ...(option.headers ?? {}),
-    },
-    ...option,
-  });
-
-  return res;
-}
+import { appelerApi } from './client.js';
 
 export const inscrire = (infos) =>
-  appeler('/inscription', {
+  appelerApi('/api/auth/inscription', {
     method: 'POST',
     body: JSON.stringify(infos),
   });
 
 export const connecter = (identifiants) =>
-  appeler('/connexion', {
+  appelerApi('/api/auth/connexion', {
     method: 'POST',
     body: JSON.stringify(identifiants),
   });
 
-export const deconnecter = () => appeler('/deconnexion', { method: 'POST' });
+export const deconnecter = () =>
+  appelerApi('/api/auth/deconnexion', { method: 'POST' });
 
-export const recupererMoi = () => appeler('/moi');
+export const recupererMoi = () => appelerApi('/api/auth/moi');

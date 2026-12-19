@@ -8,7 +8,7 @@ export function NavigationEtPanneauLateral() {
 
   const gererDeconnexion = async () => {
     await seDeconnecter();
-    navigate('/connexion');
+    navigate('/');
   };
 
   return (
