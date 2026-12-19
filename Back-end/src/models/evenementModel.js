@@ -1,4 +1,4 @@
-import { pool } from "../config/db.js";
+import { pool } from "../config/env.js";
 
 export const getEvenementsParUtilisateur = async (idUtilisateur) => {
   const query = `

@@ -1,4 +1,4 @@
-import { pool } from "../config/db.js";
+import { pool } from "../config/env.js";
 
 const COLONNES_PUBLIQUES = "id, nom, prenom, pseudo, email, date_creation";
 

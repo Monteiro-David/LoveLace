@@ -1,4 +1,4 @@
-import { pool } from "../config/db.js";
+import { pool } from "../config/env.js";
 
 export const ListeGroupeParId = async (utilisateur_id) => {
   if (!utilisateur_id) {
