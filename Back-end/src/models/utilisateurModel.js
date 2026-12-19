@@ -1,7 +1,7 @@
 import { pool } from "../config/env.js";
 
 const Utilisateur =
-  "id, nom, prenom, pseudo, image_profil, date_creation, date_modification";
+  "id, nom, prenom, pseudo, image_profil, date_creation";
 
 export const UtilisateurParId = async (id) => {
   const result = await pool.query(

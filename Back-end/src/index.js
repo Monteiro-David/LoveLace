@@ -30,7 +30,7 @@ app.use(cookieParser());
 app.use(metricsMiddleware);
 app.get("/metrics", metricsHandler);
 
-app.use("/api/test", testRoutes);
+app.use("/api", testRoutes);
 app.use("/api/groupe", groupeRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/utilisateurs", utilisateurRoutes);
