@@ -1,3 +1,5 @@
+const ROOT_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '');
+
 export async function appelerApi(chemin, options = {}) {
   const estFormData = options.body instanceof FormData;
 
@@ -6,7 +8,9 @@ export async function appelerApi(chemin, options = {}) {
     ...options.headers,
   };
 
-  const reponse = await fetch(chemin, {
+  const url = chemin.startsWith('http') ? chemin : `${ROOT_URL}${chemin}`;
+
+  const reponse = await fetch(url, {
     credentials: 'include',
     ...options,
     headers,

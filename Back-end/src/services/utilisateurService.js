@@ -1,9 +1,10 @@
 import * as utilisateurModel from "../models/utilisateurModel.js";
+import { ErreurHttp } from "../erreurs.js";
 
 export const UtilisateurService = async (id) => {
   const utilisateur = await utilisateurModel.UtilisateurParId(id);
   if (!utilisateur) {
-    const error = new Error("Utilisateur non trouvé");
+    const error = new ErreurHttp("Utilisateur non trouvé");
     error.status = 404;
     throw error;
   }
@@ -18,7 +19,7 @@ export const modifierUtilisateurService = async (
   image_profil
 ) => {
   if (!nom || !prenom || !pseudo) {
-    const error = new Error("Tous les champs sont requis");
+    const error = new ErreurHttp("Tous les champs sont requis");
     error.status = 400;
     throw error;
   }
@@ -30,7 +31,7 @@ export const modifierUtilisateurService = async (
     image_profil
   );
   if (!modifiedUtilisateur) {
-    const error = new Error("Utilisateur non trouvé");
+    const error = new ErreurHttp("Utilisateur non trouvé");
     error.status = 404;
     throw error;
   }

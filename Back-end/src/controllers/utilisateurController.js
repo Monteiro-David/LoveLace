@@ -39,7 +39,7 @@ export const modifierProfilController = async (req, res) => {
     if (!Number.isInteger(id) || id <= 0) {
       return res.status(400).json({
         success: false,
-        message: "L'identifiant de l'utilisateur est invalide",
+        message: "Vous n'êtes pas autorisé à accéder à ce profil",
       });
     }
 
