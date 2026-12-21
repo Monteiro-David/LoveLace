@@ -74,12 +74,10 @@ export const estAdminOuNon = async (req, res, next) => {
   if (role !== "admin" && req.utilisateur.id !== cibleUtilisateurId) {
     return next(
       new ErreurHttp(
-        res
-          .status(403)
-          .json({
-            message:
-              "Action réservée aux administrateurs du groupe ou à l'utilisateur concerné",
-          })
+        res.status(403).json({
+          message:
+            "Action réservée aux administrateurs du groupe ou à l'utilisateur concerné",
+        })
       )
     );
   }
