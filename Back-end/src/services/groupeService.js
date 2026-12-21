@@ -1,8 +1,9 @@
 import * as groupeModel from "../models/groupeModels.js";
+import { ErreurHttp } from "../erreurs.js";
 
 export const ListeGroupeService = async (utilisateur_id) => {
   if (!utilisateur_id) {
-    const error = new Error("L'identifiant de l'utilisateur est requis");
+    const error = new ErreurHttp("L'identifiant de l'utilisateur est requis");
     error.status = 400;
     throw error;
   }
@@ -16,7 +17,7 @@ export const CreerGroupeService = async (
   utilisateur_id
 ) => {
   if (!titre || !utilisateur_id) {
-    const error = new Error("Tous les champs sont requis");
+    const error = new ErreurHttp("Tous les champs sont requis");
     error.status = 400;
     throw error;
   }
@@ -32,7 +33,7 @@ export const CreerGroupeService = async (
 export const DetailGroupeService = async (groupe_id) => {
   const detailGroupe = await groupeModel.DetailGroupeParId(groupe_id);
   if (!detailGroupe) {
-    const error = new Error("Groupe non trouvé");
+    const error = new ErreurHttp("Groupe non trouvé");
     error.status = 404;
     throw error;
   }
@@ -41,7 +42,7 @@ export const DetailGroupeService = async (groupe_id) => {
 
 export const ModifierGroupeService = async (groupe_id, titre, description) => {
   if (!titre) {
-    const error = new Error("Le titre est requis");
+    const error = new ErreurHttp("Le titre est requis");
     error.status = 400;
     throw error;
   }
@@ -51,7 +52,7 @@ export const ModifierGroupeService = async (groupe_id, titre, description) => {
     description
   );
   if (!groupeModifier) {
-    const error = new Error("Groupe non trouvé");
+    const error = new ErreurHttp("Groupe non trouvé");
     error.status = 404;
     throw error;
   }
@@ -62,7 +63,7 @@ export const ModifierGroupeService = async (groupe_id, titre, description) => {
 export const SupprimerGroupeService = async (groupe_id) => {
   const groupeSupprimer = await groupeModel.SupprimerGroupeParId(groupe_id);
   if (!groupeSupprimer) {
-    const error = new Error("Groupe non trouvé");
+    const error = new ErreurHttp("Groupe non trouvé");
     error.status = 404;
     throw error;
   }
@@ -72,12 +73,12 @@ export const SupprimerGroupeService = async (groupe_id) => {
 export const ListeMembreService = async (groupe_id) => {
   const membres = await groupeModel.ListeMembreParId(groupe_id);
   if (!membres || membres.length === 0) {
-    const error = new Error("Aucun membre trouvé pour ce groupe");
+    const error = new ErreurHttp("Aucun membre trouvé pour ce groupe");
     error.status = 404;
     throw error;
   }
   if (!membres.some((membre) => membre.role === "admin")) {
-    const error = new Error("Aucun administrateur trouvé pour ce groupe");
+    const error = new ErreurHttp("Aucun administrateur trouvé pour ce groupe");
     error.status = 404;
     throw error;
   }
@@ -86,13 +87,13 @@ export const ListeMembreService = async (groupe_id) => {
 
 export const InviteMembreService = async (groupe_id, utilisateur_id) => {
   if (!utilisateur_id) {
-    const error = new Error("L'identifiant de l'utilisateur est requis");
+    const error = new ErreurHttp("L'identifiant de l'utilisateur est requis");
     error.status = 400;
     throw error;
   }
 
   if (!groupe_id) {
-    const error = new Error("L'identifiant du groupe est requis");
+    const error = new ErreurHttp("L'identifiant du groupe est requis");
     error.status = 400;
     throw error;
   }
@@ -105,7 +106,7 @@ export const InviteMembreService = async (groupe_id, utilisateur_id) => {
     return invitation;
   } catch (error) {
     if (error.code === "23505") {
-      const dejaMembre = new Error(
+      const dejaMembre = new ErreurHttp(
         "Cet utilisateur est déjà membre de ce groupe"
       );
       dejaMembre.status = 409;
@@ -121,7 +122,7 @@ export const ModifierRoleMembreService = async (
   role
 ) => {
   if (!role || !["admin", "membre"].includes(role)) {
-    const error = new Error(
+    const error = new ErreurHttp(
       "Rôle invalide. Les rôles valides sont 'admin' et 'membre'."
     );
     error.status = 400;
@@ -133,7 +134,7 @@ export const ModifierRoleMembreService = async (
     role
   );
   if (!roleMembre) {
-    const error = new Error("Association groupe-utilisateur non trouvée");
+    const error = new ErreurHttp("Association groupe-utilisateur non trouvée");
     error.status = 404;
     throw error;
   }
@@ -142,28 +143,31 @@ export const ModifierRoleMembreService = async (
 
 export const QuitterGroupeService = async (groupe_id, utilisateur_id) => {
   if (!groupe_id) {
-    const error = new Error("L'identifiant du groupe est requis");
+    const error = new ErreurHttp("L'identifiant du groupe est requis");
     error.status = 400;
     throw error;
   }
   if (!utilisateur_id) {
-    const error = new Error("L'identifiant de l'utilisateur est requis");
+    const error = new ErreurHttp("L'identifiant de l'utilisateur est requis");
     error.status = 400;
     throw error;
   }
-  const membre = await groupeModel.RoleMembreParId(groupe_id, utilisateur_id);
-  const cible = membre.find(
+  const listeMembres = await groupeModel.RoleMembreParId(
+    groupe_id,
+    utilisateur_id
+  );
+  const cible = listeMembres.find(
     (m) => Number(m.utilisateur_id) === Number(utilisateur_id)
   );
   if (!cible) {
-    const error = new Error("Membre non trouvé dans le groupe");
+    const error = new ErreurHttp("Membre non trouvé dans le groupe");
     error.status = 404;
     throw error;
   }
   if (cible.role === "admin") {
-    const nbAdmin = membre.filter((m) => m.role === "admin").length;
+    const nbAdmin = listeMembres.filter((m) => m.role === "admin").length;
     if (nbAdmin <= 1) {
-      const error = new Error(
+      const error = new ErreurHttp(
         "Un administrateur ne peut pas quitter le groupe"
       );
       error.status = 403;
@@ -175,7 +179,7 @@ export const QuitterGroupeService = async (groupe_id, utilisateur_id) => {
     utilisateur_id
   );
   if (!supprime) {
-    const error = new Error("Membre non trouvé dans le groupe");
+    const error = new ErreurHttp("Membre non trouvé dans le groupe");
     error.status = 404;
     throw error;
   }

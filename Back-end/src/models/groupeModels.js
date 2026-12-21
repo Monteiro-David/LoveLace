@@ -1,11 +1,8 @@
 import { pool } from "../config/env.js";
 
+const colonnesLectureGroupe = "id, titre, description, date_creation, role";
+
 export const ListeGroupeParId = async (utilisateur_id) => {
-  if (!utilisateur_id) {
-    const error = new Error("L'identifiant de l'utilisateur est requis");
-    error.status = 400;
-    throw error;
-  }
   const query = `
       SELECT g.id, g.titre, g.description, g.date_creation, ug.role
       FROM groupe g
@@ -21,7 +18,7 @@ export const ListeGroupeParId = async (utilisateur_id) => {
 export const CreerGroupeParId = async (titre, description, utilisateur_id) => {
   const groupeQuery = `INSERT INTO groupe (titre, description, date_creation)
       VALUES ($1, $2, NOW())
-      RETURNING id, titre, description, date_creation
+      RETURNING ${colonnesLectureGroupe}
       `;
   const groupeResult = await pool.query(groupeQuery, [
     titre,
@@ -60,7 +57,7 @@ export const ModifierGroupeParId = async (groupe_id, titre, description) => {
       UPDATE groupe 
       SET titre = $1, description = $2 
       WHERE id = $3 
-      RETURNING *
+      RETURNING ${colonnesLectureGroupe}
       `;
   const values = [titre, description || null, groupe_id];
   const result = await pool.query(query, values);
@@ -68,7 +65,7 @@ export const ModifierGroupeParId = async (groupe_id, titre, description) => {
 };
 
 export const SupprimerGroupeParId = async (groupe_id) => {
-  const query = `DELETE FROM groupe WHERE id = $1 RETURNING *`;
+  const query = `DELETE FROM groupe WHERE id = $1 RETURNING ${colonnesLectureGroupe}`;
   const values = [groupe_id];
   const result = await pool.query(query, values);
   return result.rows[0];
@@ -90,7 +87,7 @@ export const InviteMembreParId = async (utilisateur_id, groupe_id) => {
   const query = `
       INSERT INTO utilisateur_groupe (utilisateur_id, groupe_id, role, date_adhesion) 
       VALUES ($1, $2, 'membre', NOW()) 
-      RETURNING *
+      RETURNING ${colonnesLectureGroupe}
       `;
   const values = [utilisateur_id, groupe_id];
   const result = await pool.query(query, values);
@@ -106,7 +103,7 @@ export const ModifierRoleMembreParId = async (
         UPDATE utilisateur_groupe 
         SET role = $1 
         WHERE groupe_id = $2 AND utilisateur_id = $3 
-        RETURNING *
+        RETURNING ${colonnesLectureGroupe}
         `;
   const values = [role, groupe_id, utilisateur_id];
   const result = await pool.query(query, values);
@@ -114,7 +111,7 @@ export const ModifierRoleMembreParId = async (
 };
 
 export const QuitterGroupeParId = async (groupe_id, utilisateur_id) => {
-  const query = `DELETE FROM utilisateur_groupe WHERE groupe_id = $1 AND utilisateur_id = $2 RETURNING *`;
+  const query = `DELETE FROM utilisateur_groupe WHERE groupe_id = $1 AND utilisateur_id = $2 RETURNING ${colonnesLectureGroupe}`;
   const values = [groupe_id, utilisateur_id];
   const result = await pool.query(query, values);
   return result.rows[0];
